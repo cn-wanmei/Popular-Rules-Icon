@@ -1,13 +1,13 @@
 production: icon-2026.10.06.full1
 rollback: icon-2026.09.30.clean1
 rollback_note: "Independent immutable V6 rollback manifest; reuses only the clean1 content-addressed physical objects and does not depend on Collection V5 assets."
-updated_at: "2026-10-06T19:21:00+08:00"
-frozen: true
+updated_at: "2026-12-03T10:57:00+08:00"
+frozen: false
 freeze_id: icon-2026.10.06.full1
 freeze_started_at: "2026-10-06T19:21:00+08:00"
 freeze_expires_at: "2026-11-20T19:21:00+08:00"
 max_freeze_days: 45
-freeze_reason: "full icon production repair; explicit extension required after expiry"
+freeze_reason: "full icon production repair; freeze closed by owner-authorized unfreeze on 2026-12-03 after production and rollback closure verification"
 styles: 8
 registry_entries: 394
 canonical_collection_services: 394
@@ -16,3 +16,10 @@ canonical_services_missing: 0
 orphan_entries: 0
 collection_coverage: "100% (394/394)"
 production_status: production_clean
+
+freeze_decision:
+  type: unfreeze
+  reason: "Explicit owner authorization on 2026-12-03 after verifying the production and rollback V6 manifests, all 394 canonical service identities, all 6,304 variants per release, zero placeholder coverage, and zero missing or hash-mismatched dist assets. Collection production and rollback pins match the Icon pointers. Production and rollback pointers are intentionally unchanged."
+  approved_by: "cn-wanmei (explicit owner authorization via ChatGPT, 2026-12-03)"
+  approved_at: "2026-12-03T10:57:00+08:00"
+  rollback_verified: true
