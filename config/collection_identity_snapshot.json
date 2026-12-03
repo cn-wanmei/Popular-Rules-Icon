@@ -1,13 +1,13 @@
 {
   "schema": "collection_icon_identity_snapshot_v1",
-  "version": 33,
+  "version": 34,
   "source": {
     "repository": "cn-wanmei/Popular-Rules-Collection",
-    "ref": "9a5372fd8b35f8380ccc993c9340a191acbdd87d",
+    "ref": "dd6a49b0eb9d84dbc0b96dcfbc5ef874b3bb3a49",
     "path": "rule/_index.yaml",
-    "git_blob_sha1": "550f6a57733e1139ffbd491ee2f62bf3ddfc2bf9",
-    "file_sha256": "2161af54a6cd2cc69b829e58b1a3b5df56eabf074bf799cca1c69f841a8cec5d",
-    "file_sha": "2161af54a6cd2cc69b829e58b1a3b5df56eabf074bf799cca1c69f841a8cec5d",
+    "git_blob_sha1": "9ba0bb83244a5ed0696d5cdf659e103aa05a169a",
+    "file_sha256": "263140f9501b1bc1a8c3a3a1f3be235a99641f96cc9b6640b7f61a6f4f1db735",
+    "file_sha": "263140f9501b1bc1a8c3a3a1f3be235a99641f96cc9b6640b7f61a6f4f1db735",
     "selection": {
       "include_entity": "service",
       "exclude_entities": [
@@ -2385,6 +2385,6 @@
       "entity": "service"
     }
   },
-  "generated_at": "2026-11-26T04:37:29Z",
+  "generated_at": "2026-12-03T05:51:18Z",
   "note": "Pinned to exact Collection commit. Prefer file_sha256 / git_blob_sha1. file_sha is a transition alias for file_sha256. Do not hand-edit service map."
 }
