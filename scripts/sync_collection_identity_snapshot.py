@@ -191,10 +191,13 @@ def main() -> int:
         if item.get("icon_registry_required") is True
     }
     counts = contract.get("counts") or {}
-    if len(canonical_services) != 410 or len(icon_services) != 394:
+    expected_canonical = counts.get("canonical_services")
+    expected_icon = counts.get("icon_registry_required_services")
+    if len(canonical_services) != expected_canonical or len(icon_services) != expected_icon:
         raise SystemExit(
-            "unexpected service population: "
-            f"canonical={len(canonical_services)}, icon_registry_required={len(icon_services)}"
+            "service population disagrees with the pinned contract: "
+            f"canonical={len(canonical_services)} (expected {expected_canonical}), "
+            f"icon_registry_required={len(icon_services)} (expected {expected_icon})"
         )
 
     previous: dict[str, Any] = {}
