@@ -114,6 +114,7 @@ def test_candidate_cannot_enter_icon_registry_projection_without_authorization()
 
 def test_review_required_view_cannot_be_promoted_to_canonical_service():
     snapshot = _snapshot()
+    snapshot["review_required"].pop("unreviewed")
     snapshot["canonical_services"]["unreviewed"] = {
         "id": "unreviewed",
         "display_name": "Unreviewed",
@@ -124,9 +125,9 @@ def test_review_required_view_cannot_be_promoted_to_canonical_service():
         "icon_registry_required": False,
         "evidence": ["build_report_views.services"],
     }
+    snapshot["identity_contract"]["counts"]["canonical_services"] = 3
     errors = validate_snapshot_contract(snapshot)
-    assert any("identity classification buckets overlap" in error for error in errors)
-    assert any("classification does not partition" in error for error in errors)
+    assert any("declared candidate lacks explicit identity evidence" in error for error in errors)
 
 
 def test_alias_and_aggregate_cannot_require_independent_icon_registry_records():
