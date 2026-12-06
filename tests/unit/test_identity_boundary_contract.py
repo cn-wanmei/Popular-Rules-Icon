@@ -135,5 +135,5 @@ def test_alias_and_aggregate_cannot_require_independent_icon_registry_records():
     snapshot["aliases"]["beta-alias"]["icon_registry_required"] = True
     snapshot["aggregates"]["example-aggregate"]["canonical"] = True
     errors = validate_snapshot_contract(snapshot)
-    assert any("aliases cannot require" in error for error in errors)
+    assert any("aliases identities cannot require" in error for error in errors)
     assert any("aggregates identities cannot be canonical" in error for error in errors)
