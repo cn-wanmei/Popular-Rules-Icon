@@ -1,9 +1,9 @@
 {
   "schema": "collection_icon_identity_snapshot_v1",
-  "version": 37,
+  "version": 38,
   "source": {
     "repository": "cn-wanmei/Popular-Rules-Collection",
-    "ref": "888809b00fbaf4c6798e84c49227f2823eb96099",
+    "ref": "0dcdd7830ba5f2e3e29ade47200ac2d70717186a",
     "path": "config/service_identity/canonical_services.json",
     "git_blob_sha1": "9df6a2d2ee619adcac21102bab2c988b5d095940",
     "file_sha256": "046ed191636b3eb00e96cda783e95193d0e2959746884a3b383553256994ae09",
@@ -23406,11 +23406,11 @@
   },
   "current_rule_projection": {
     "repository": "cn-wanmei/Popular-Rules-Collection",
-    "ref": "7358128faceebd9ae12000f58a46879adf590cc0",
+    "ref": "0dcdd7830ba5f2e3e29ade47200ac2d70717186a",
     "path": "rule/_index.yaml",
     "git_blob_sha1": "834cae65773587f646e7e67be56063f39947701e",
-    "file_sha256": "3e4fa37f6055aa660b6f4703a223d564a9750112003018221ffa971790fd7edb",
-    "file_sha": "3e4fa37f6055aa660b6f4703a223d564a9750112003018221ffa971790fd7edb",
+    "file_sha256": "cbe102600603c0614e661b03bfb8741ea0ab2d17a465fba611aadf506c27aee1",
+    "file_sha": "cbe102600603c0614e661b03bfb8741ea0ab2d17a465fba611aadf506c27aee1",
     "direct_service_count": 179,
     "legacy_services_not_in_current_index": 215,
     "meaning": "current rule-directory projection only; not a service-retirement authority"
