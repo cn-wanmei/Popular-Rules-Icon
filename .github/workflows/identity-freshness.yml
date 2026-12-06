@@ -2,12 +2,8 @@ name: Identity Freshness
 
 on:
   schedule:
-    # Every 4h so post-Collect index drift is reconciled before next Publish
+    # Reconcile canonical identity contract independently of rule-index projections.
     - cron: "0 */4 * * *"
-  # Smoke-test the reconciliation read path whenever this workflow itself changes.
-  # Also serves as an operator-controlled recovery trigger if Collection's
-  # cross-repository dispatch token is unavailable: a harmless workflow-file
-  # commit re-runs compare and the workflow opens/merges a normal CI-verified pin PR.
   push:
     branches: [main]
     paths:
@@ -19,15 +15,13 @@ on:
 env:
   PYTHON_VERSION: "3.12"
 
-# Serialize scheduled and repository-dispatch reconciliation. Otherwise two
-# drift observations can create competing snapshot PRs for the same index.
 concurrency:
   group: icon-identity-freshness
   cancel-in-progress: false
 
 jobs:
   compare:
-    name: Compare Collection identity vs pinned snapshot
+    name: Compare Collection canonical identity contract vs pinned snapshot
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -37,14 +31,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Resolve Collection HEAD and fetch index
+      - name: Resolve Collection HEAD and fetch canonical identity contract
         run: |
           set -euo pipefail
           mkdir -p /tmp/collection
-          # Resolve public Collection HEAD through Git transport instead of the
-          # unauthenticated REST API (60 requests/hour per egress IP). The
-          # previous REST lookup returned HTTP 403 before identity comparison,
-          # causing both scheduled and repository_dispatch runs to fail.
           SHA=""
           for attempt in 1 2 3; do
             CANDIDATE=""
@@ -56,146 +46,180 @@ jobs:
                 break
               fi
             fi
-            echo "Could not resolve Collection main via git ls-remote (attempt ${attempt}/3)." >&2
+            echo "Could not resolve Collection main (attempt ${attempt}/3)." >&2
             sleep "$attempt"
           done
           if [ -z "$SHA" ]; then
-            echo "::error::Unable to resolve Collection main after three Git transport attempts."
+            echo "::error::Unable to resolve Collection main after three attempts."
             exit 1
           fi
           echo "$SHA" > /tmp/collection/commit.sha
           curl -fsSL --retry 3 --retry-all-errors --connect-timeout 10 --max-time 120 \
-            "https://raw.githubusercontent.com/cn-wanmei/Popular-Rules-Collection/${SHA}/rule/_index.yaml" \
-            -o /tmp/collection/_index.yaml
-          wc -c /tmp/collection/_index.yaml
+            "https://raw.githubusercontent.com/cn-wanmei/Popular-Rules-Collection/${SHA}/config/service_identity/canonical_services.json" \
+            -o /tmp/collection/canonical_services.json
+          python -m json.tool /tmp/collection/canonical_services.json >/dev/null
           echo "resolved Collection SHA=$SHA"
+          sha256sum /tmp/collection/canonical_services.json
 
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-
-      - name: Install PyYAML
-        run: python -m pip install --disable-pip-version-check "PyYAML==6.0.2"
-
-      - name: Full identity freshness compare
+      - name: Canonical contract freshness compare
         id: compare
         run: |
           python - <<'PY'
           import hashlib, json, os
           from pathlib import Path
-          import yaml
 
           snap_path = Path("config/collection_identity_snapshot.json")
+          contract_path = Path("/tmp/collection/canonical_services.json")
           if not snap_path.is_file():
               raise SystemExit("missing config/collection_identity_snapshot.json")
+          if not contract_path.is_file():
+              raise SystemExit("missing Collection canonical identity contract")
 
           snap = json.loads(snap_path.read_text(encoding="utf-8"))
-          raw = Path("/tmp/collection/_index.yaml").read_bytes()
-          index = yaml.safe_load(raw.decode("utf-8"))
+          raw = contract_path.read_bytes()
+          contract = json.loads(raw.decode("utf-8"))
           live_sha = Path("/tmp/collection/commit.sha").read_text(encoding="utf-8").strip()
           live_file_sha256 = hashlib.sha256(raw).hexdigest()
 
-          if not isinstance(index, dict) or not isinstance(index.get("entries"), list):
-              raise SystemExit("Collection index missing entries[]")
+          if contract.get("schema") != "collection_service_identity_contract_v1" or contract.get("version") != 1:
+              raise SystemExit("unsupported Collection canonical identity contract")
+          maps = {}
+          for name in ("services", "aliases", "aggregates", "review_required", "build_report_service_views"):
+              value = contract.get(name)
+              if not isinstance(value, dict):
+                  raise SystemExit(f"Collection identity contract {name} must be an object")
+              maps[name] = value
 
-          live = {}
-          for item in index["entries"]:
-              if not isinstance(item, dict):
-                  continue
-              if str(item.get("entity") or "service").lower() != "service":
-                  continue
-              sid = item.get("id") or item.get("service_id")
-              if sid is None or str(sid).strip() == "":
-                  continue
-              sid = str(sid)
-              live[sid] = {
-                  "id": sid,
-                  "display_name": str(item.get("display_name") or sid),
-                  "provider": str(item.get("provider") or ""),
+          canonical = maps["services"]
+          icon_authorized = {
+              sid: item for sid, item in canonical.items()
+              if isinstance(item, dict) and item.get("icon_registry_required") is True
+          }
+          classified = set(maps["services"]) | set(maps["aliases"]) | set(maps["aggregates"]) | set(maps["review_required"])
+          if len(classified) != sum(len(maps[name]) for name in ("services", "aliases", "aggregates", "review_required")):
+              raise SystemExit("Collection identity classification buckets overlap")
+          if classified != set(maps["build_report_service_views"]):
+              raise SystemExit("Collection identity contract does not partition Build Report service views")
+
+          counts = contract.get("counts") or {}
+          expected = {
+              "build_report_service_views": len(maps["build_report_service_views"]),
+              "canonical_services": len(canonical),
+              "icon_registry_required_services": len(icon_authorized),
+              "new_alias_ids": len(maps["aliases"]),
+              "new_aggregate_ids": len(maps["aggregates"]),
+              "new_review_required_ids": len(maps["review_required"]),
+          }
+          for key, value in expected.items():
+              if counts.get(key) != value:
+                  raise SystemExit(f"identity contract count mismatch for {key}: {counts.get(key)!r} != {value}")
+
+          def normalized_identity_map(value, fields):
+              result = {}
+              if not isinstance(value, dict):
+                  return result
+              for sid, item in value.items():
+                  if not isinstance(item, dict):
+                      result[str(sid)] = {"invalid_record": True}
+                      continue
+                  result[str(sid)] = {field: item.get(field) for field in fields}
+              return result
+
+          snap_canonical = snap.get("canonical_services") or {}
+          snap_icon = snap.get("services") or {}
+          snap_categories = {
+              name: snap.get(name) or {}
+              for name in ("aliases", "aggregates", "review_required", "build_report_service_views")
+          }
+
+          set_differences = {}
+          for name, live_map, pinned_map in (
+              ("canonical_services", canonical, snap_canonical),
+              ("icon_authorized_services", icon_authorized, snap_icon),
+          ):
+              live_ids, pinned_ids = set(live_map), set(pinned_map) if isinstance(pinned_map, dict) else set()
+              set_differences[name] = {
+                  "only_in_collection": sorted(live_ids - pinned_ids),
+                  "only_in_snapshot": sorted(pinned_ids - live_ids),
               }
 
-          if len(live) < 10:
-              raise SystemExit(f"too few live services: {len(live)}")
-
-          pinned_raw = snap.get("services") or {}
-          pinned = {}
-          if isinstance(pinned_raw, dict):
-              for k, v in pinned_raw.items():
-                  sid = str(k)
-                  if isinstance(v, dict):
-                      pinned[sid] = {
-                          "id": sid,
-                          "display_name": str(v.get("display_name") or sid),
-                          "provider": str(v.get("provider") or ""),
-                      }
-                  else:
-                      pinned[sid] = {"id": sid, "display_name": sid, "provider": ""}
-
-          only_live = sorted(set(live) - set(pinned))
-          only_pin = sorted(set(pinned) - set(live))
           field_mismatches = []
-          for sid in sorted(set(live) & set(pinned)):
-              a, b = live[sid], pinned[sid]
-              for field in ("display_name", "provider"):
-                  if a.get(field) != b.get(field):
-                      field_mismatches.append({
-                          "service_id": sid,
-                          "field": field,
-                          "live": a.get(field),
-                          "pinned": b.get(field),
-                      })
-                      if len(field_mismatches) >= 50:
-                          break
-              if len(field_mismatches) >= 50:
-                  break
+          fields = ("id", "display_name", "provider", "identity_class", "identity_status", "canonical", "icon_registry_required", "evidence")
+          normalized_live = normalized_identity_map(canonical, fields)
+          normalized_pinned = normalized_identity_map(snap_canonical, fields)
+          for sid in sorted(set(normalized_live) & set(normalized_pinned)):
+              if normalized_live[sid] != normalized_pinned[sid]:
+                  field_mismatches.append({"service_id": sid, "live": normalized_live[sid], "pinned": normalized_pinned[sid]})
 
-          pinned_src = snap.get("source") if isinstance(snap.get("source"), dict) else {}
-          pinned_ref = str((pinned_src or {}).get("ref") or "")
-          # Prefer explicit file_sha256; fall back to file_sha (transition alias for SHA-256)
-          pinned_file_sha256 = str((pinned_src or {}).get("file_sha256") or (pinned_src or {}).get("file_sha") or "")
+          category_mismatches = []
+          for name, live_map in (
+              ("aliases", maps["aliases"]),
+              ("aggregates", maps["aggregates"]),
+              ("review_required", maps["review_required"]),
+              ("build_report_service_views", maps["build_report_service_views"]),
+          ):
+              pinned_map = snap_categories[name]
+              if live_map != pinned_map:
+                  live_ids = set(live_map)
+                  pinned_ids = set(pinned_map) if isinstance(pinned_map, dict) else set()
+                  category_mismatches.append({
+                      "category": name,
+                      "only_in_collection": sorted(live_ids - pinned_ids),
+                      "only_in_snapshot": sorted(pinned_ids - live_ids),
+                  })
 
-          # P1-01: drift is content-based. Collection HEAD moves without _index.yaml
-          # change must NOT force refresh (docs/status/backup commits).
-          # Hash comparison uses SHA-256 of content only.
-          drift = False
+          pinned_source = snap.get("source") if isinstance(snap.get("source"), dict) else {}
+          pinned_sha = str(pinned_source.get("file_sha256") or pinned_source.get("file_sha") or "")
+          pinned_contract = snap.get("identity_contract") if isinstance(snap.get("identity_contract"), dict) else {}
+          contract_metadata_matches = (
+              pinned_contract.get("schema") == contract.get("schema")
+              and pinned_contract.get("version") == contract.get("version")
+              and pinned_contract.get("source_snapshot") == contract.get("source_snapshot")
+              and pinned_contract.get("counts") == counts
+          )
+
+          baseline_spec = (contract.get("sources") or {}).get("legacy_identity_baseline") or {}
+          pinned_baseline = snap.get("published_identity_baseline") or {}
+          baseline_matches = (
+              pinned_baseline.get("ref") == baseline_spec.get("ref")
+              and pinned_baseline.get("path") == baseline_spec.get("path")
+              and pinned_baseline.get("git_blob_sha1") == baseline_spec.get("blob_sha1")
+          )
+
           drift_reasons = []
-          if only_live or only_pin:
-              drift = True
-              drift_reasons.append("service_id_set")
+          if any(v["only_in_collection"] or v["only_in_snapshot"] for v in set_differences.values()):
+              drift_reasons.append("canonical_or_icon_authorization_id_set")
           if field_mismatches:
-              drift = True
-              drift_reasons.append("display_name_or_provider")
-          if pinned_file_sha256:
-              if pinned_file_sha256 != live_file_sha256:
-                  drift = True
-                  drift_reasons.append("file_sha256_mismatch")
-          else:
-              # Legacy snapshot without any content hash: require one refresh to pin content
-              drift = True
-              drift_reasons.append("file_sha256_missing_in_snapshot")
+              drift_reasons.append("canonical_identity_fields")
+          if category_mismatches:
+              drift_reasons.append("non_service_classification")
+          if pinned_sha != live_file_sha256:
+              drift_reasons.append("canonical_contract_sha256")
+          if not contract_metadata_matches:
+              drift_reasons.append("contract_metadata_or_counts")
+          if not baseline_matches:
+              drift_reasons.append("published_identity_baseline_pin")
 
-          head_ahead = bool(pinned_ref and pinned_ref not in ("main", live_sha))
-          # Informational only when content matches
-          content_match = (not only_live and not only_pin and not field_mismatches
-                           and pinned_file_sha256 and pinned_file_sha256 == live_file_sha256)
-
+          drift = bool(drift_reasons)
+          pinned_ref = str(pinned_source.get("ref") or "")
+          head_ahead = bool(pinned_ref and pinned_ref != live_sha)
           report = {
-              "schema": "icon_identity_freshness_v4",
+              "schema": "icon_identity_freshness_v5",
               "live_collection_sha": live_sha,
-              "live_file_sha256": live_file_sha256,
-              "pinned_ref": pinned_ref,
-              "pinned_file_sha256": pinned_file_sha256,
-              "pinned_generated_at": snap.get("generated_at"),
-              "live_service_count": len(live),
-              "pinned_service_count": len(pinned),
-              "only_in_collection": only_live[:50],
-              "only_in_snapshot": only_pin[:50],
+              "live_contract_sha256": live_file_sha256,
+              "pinned_collection_ref": pinned_ref,
+              "pinned_contract_sha256": pinned_sha,
+              "canonical_service_count": len(canonical),
+              "icon_authorized_service_count": len(icon_authorized),
+              "build_report_service_views": len(maps["build_report_service_views"]),
+              "set_differences": set_differences,
               "field_mismatches": field_mismatches[:50],
+              "category_mismatches": category_mismatches,
+              "published_identity_baseline_matches": baseline_matches,
               "collection_head_ahead_of_pin": head_ahead,
-              "content_match": content_match,
               "drift_reasons": drift_reasons,
               "drift": drift,
-              "note": "Drift uses identity content (ids/fields/file_sha256). Collection HEAD alone does not imply drift. file_sha is treated as transition alias for file_sha256.",
+              "note": "Canonical identity follows the pinned Collection contract. Current rule-index projection is informational and cannot retire canonical identities.",
           }
           Path("reports").mkdir(parents=True, exist_ok=True)
           Path("reports/identity_freshness.json").write_text(
@@ -205,12 +229,9 @@ jobs:
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"drift={'true' if drift else 'false'}\n")
-              # When remediating, pin to current HEAD (still correct for that content)
               fh.write(f"collection_sha={live_sha}\n")
 
           print("DRIFT" if drift else "NO DRIFT")
-          if head_ahead and content_match:
-              print("INFO: Collection HEAD moved but rule/_index.yaml content matches pin — no refresh")
           PY
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
