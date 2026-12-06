@@ -13,14 +13,15 @@ def _fixture(tmp_path: Path) -> tuple[Path, Path, Path]:
     dist = tmp_path / "dist"
     (dist / "manifests").mkdir(parents=True)
     (dist / "v").mkdir()
-    services = {"alpha": {}, "beta": {}}
+    services = {"alpha": {}, "beta": {}, "gamma": {}}
+    icon_service_ids = ["alpha", "beta"]
     snapshot = tmp_path / "snapshot.json"
-    snapshot.write_text(json.dumps({"services": services}), encoding="utf-8")
+    snapshot.write_text(json.dumps({"services": services, "icon_service_ids": icon_service_ids}), encoding="utf-8")
     pointers = tmp_path / "pointers.yaml"
     pointers.write_text(yaml.safe_dump({"production": "release-prod", "rollback": "release-rb"}), encoding="utf-8")
     for release_id in ("release-prod", "release-rb"):
         entries = []
-        for service_id in services:
+        for service_id in icon_service_ids:
             variants = {}
             for key in sorted(EXPECTED_VARIANTS):
                 variant_hash = hashlib.sha256(f"{release_id}:{service_id}:{key}".encode()).hexdigest()
@@ -41,6 +42,8 @@ def test_release_pointer_gate_passes_for_complete_production_and_rollback(tmp_pa
     report = audit_release_pointers(pointers, snapshot, dist)
     assert report["status"] == "pass"
     assert [item["status"] for item in report["releases"]] == ["pass", "pass"]
+    assert report["canonical_services"] == 3
+    assert report["icon_registry_required_services"] == 2
     assert all(item["variant_records"] == 32 for item in report["releases"])
 
 

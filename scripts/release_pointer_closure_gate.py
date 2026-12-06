@@ -26,7 +26,7 @@ EXPECTED_VARIANTS = {
 }
 
 
-def _audit_release(role: str, release_id: str, dist_root: Path, canonical_ids: set[str]) -> dict[str, Any]:
+def _audit_release(role: str, release_id: str, dist_root: Path, icon_service_ids: set[str], canonical_count: int) -> dict[str, Any]:
     errors: list[str] = []
     manifest_rel = Path("manifests") / f"{release_id}.json"
     manifest_path = dist_root / manifest_rel
@@ -58,8 +58,8 @@ def _audit_release(role: str, release_id: str, dist_root: Path, canonical_ids: s
         errors.append("manifest contains a non-object entry")
     if len(ids) != len(set(ids)):
         errors.append("manifest contains duplicate service IDs")
-    missing_ids = sorted(canonical_ids - set(ids))
-    orphan_ids = sorted(set(ids) - canonical_ids)
+    missing_ids = sorted(icon_service_ids - set(ids))
+    orphan_ids = sorted(set(ids) - icon_service_ids)
     if missing_ids:
         errors.append(f"canonical services missing: {missing_ids[:20]}")
     if orphan_ids:
@@ -112,7 +112,8 @@ def _audit_release(role: str, release_id: str, dist_root: Path, canonical_ids: s
 
     return {
         "role": role, "release_id": release_id, "manifest_path": manifest_rel.as_posix(),
-        "content_hash": content_hash, "entries": len(entries), "canonical_services": len(canonical_ids),
+        "content_hash": content_hash, "entries": len(entries), "canonical_services": canonical_count,
+        "icon_registry_required_services": len(icon_service_ids),
         "variant_records": variant_records, "unique_variant_files": len(unique_variants),
         "missing_variant_files": len(missing_paths), "bad_variant_records": len(bad_variant_records),
         "inactive_services": len(inactive_services), "status": "pass" if not errors else "fail",
@@ -123,10 +124,17 @@ def _audit_release(role: str, release_id: str, dist_root: Path, canonical_ids: s
 def audit_release_pointers(pointers_path: Path, snapshot_path: Path, dist_root: Path) -> dict[str, Any]:
     pointers = yaml.safe_load(pointers_path.read_text(encoding="utf-8")) or {}
     snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
-    canonical_ids = set((snapshot.get("services") or {}).keys())
+    canonical_services = snapshot.get("services") or {}
+    raw_icon_ids = snapshot.get("icon_service_ids")
+    icon_service_ids = set(raw_icon_ids) if isinstance(raw_icon_ids, list) else (set(raw_icon_ids) if isinstance(raw_icon_ids, dict) else set(canonical_services))
+    invalid_icon_ids = sorted(icon_service_ids - set(canonical_services))
     errors: list[str] = []
-    if not canonical_ids:
+    if not canonical_services:
         errors.append("Collection identity snapshot has no canonical services")
+    if not icon_service_ids:
+        errors.append("Collection identity snapshot has no Icon-authorized services")
+    if invalid_icon_ids:
+        errors.append(f"Icon-authorized IDs are not canonical services: {invalid_icon_ids[:20]}")
     production = str(pointers.get("production") or "").strip()
     rollback = str(pointers.get("rollback") or "").strip()
     if not production:
@@ -137,15 +145,16 @@ def audit_release_pointers(pointers_path: Path, snapshot_path: Path, dist_root: 
         errors.append("production and rollback pointers must identify distinct releases")
     releases = []
     if production:
-        releases.append(_audit_release("production", production, dist_root, canonical_ids))
+        releases.append(_audit_release("production", production, dist_root, icon_service_ids, len(canonical_services)))
     if rollback:
-        releases.append(_audit_release("rollback", rollback, dist_root, canonical_ids))
+        releases.append(_audit_release("rollback", rollback, dist_root, icon_service_ids, len(canonical_services)))
     failed_roles = [item["role"] for item in releases if item["status"] != "pass"]
     return {
         "schema": "icon_release_pointer_closure_audit_v1",
         "status": "pass" if not errors and not failed_roles else "fail",
         "production": production, "rollback": rollback,
-        "canonical_services": len(canonical_ids), "errors": errors, "releases": releases,
+        "canonical_services": len(canonical_services), "icon_registry_required_services": len(icon_service_ids),
+        "errors": errors, "releases": releases,
     }
 
 
