@@ -11,6 +11,13 @@ from typing import Any
 
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
+LEGACY_EVIDENCE = {"legacy_published_service_index", "existing_icon_registry"}
+CANDIDATE_EVIDENCE = {
+    "config/service_primary.yaml",
+    "config/service_primary_extra.yaml",
+    "config/service_model/services.yaml",
+    "config/p0_service_identity.yaml",
+}
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -92,8 +99,17 @@ def validate_snapshot_contract(snapshot: dict[str, Any]) -> list[str]:
         elif status not in {"established_legacy", "declared_candidate"}:
             errors.append(f"{service_id}: unsupported identity_status {status!r}")
         evidence = item.get("evidence")
-        if not isinstance(evidence, list) or not evidence:
+        evidence_set = set(evidence) if isinstance(evidence, list) else set()
+        if not evidence_set:
             errors.append(f"{service_id}: canonical identity requires explicit evidence")
+        if status == "established_legacy" and not LEGACY_EVIDENCE.issubset(evidence_set):
+            errors.append(
+                f"{service_id}: established legacy identity lacks legacy publication/Registry evidence"
+            )
+        if status == "declared_candidate" and not (CANDIDATE_EVIDENCE & evidence_set):
+            errors.append(
+                f"{service_id}: declared candidate lacks explicit identity evidence"
+            )
         if icon_required is True:
             expected_icon[service_id] = item
 
