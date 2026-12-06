@@ -23409,8 +23409,8 @@
     "ref": "0dcdd7830ba5f2e3e29ade47200ac2d70717186a",
     "path": "rule/_index.yaml",
     "git_blob_sha1": "834cae65773587f646e7e67be56063f39947701e",
-    "file_sha256": "cbe102600603c0614e661b03bfb8741ea0ab2d17a465fba611aadf506c27aee1",
-    "file_sha": "cbe102600603c0614e661b03bfb8741ea0ab2d17a465fba611aadf506c27aee1",
+    "file_sha256": "3e4fa37f6055aa660b6f4703a223d564a9750112003018221ffa971790fd7edb",
+    "file_sha": "3e4fa37f6055aa660b6f4703a223d564a9750112003018221ffa971790fd7edb",
     "direct_service_count": 179,
     "legacy_services_not_in_current_index": 215,
     "meaning": "current rule-directory projection only; not a service-retirement authority"
