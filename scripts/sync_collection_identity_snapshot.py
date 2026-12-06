@@ -174,15 +174,27 @@ def main() -> int:
 
     sources = contract.get("sources") or {}
     legacy_spec = sources.get("legacy_identity_baseline") or {}
-    projection_spec = sources.get("current_rule_projection") or {}
     published_baseline = pinned_source(
         legacy_spec,
         expected_path="rule/_index.yaml",
     )
-    current_projection = pinned_source(
-        projection_spec,
-        expected_path="rule/_index.yaml",
-    )
+    # Pin the current rule-directory projection at the exact same immutable
+    # Collection commit as the canonical contract. Do not use the contract's
+    # original evidence-time projection pin after Collection main advances.
+    projection_raw = read_exact_file(commit_sha, "rule/_index.yaml")
+    projection_blob_sha1 = git_blob_sha1(projection_raw)
+    projection_sha256 = sha256(projection_raw)
+    current_projection = {
+        "repository": "cn-wanmei/Popular-Rules-Collection",
+        "ref": commit_sha,
+        "path": "rule/_index.yaml",
+        "git_blob_sha1": projection_blob_sha1,
+        "file_sha256": projection_sha256,
+        "file_sha": projection_sha256,
+        "direct_service_count": (contract.get("counts") or {}).get("current_index_direct_services"),
+        "legacy_services_not_in_current_index": (contract.get("counts") or {}).get("legacy_services_not_in_current_index"),
+        "meaning": "current rule-directory projection only; not a service-retirement authority",
+    }
 
     canonical_services = contract["services"]
     icon_services = {
