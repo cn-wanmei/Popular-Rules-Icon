@@ -109,7 +109,7 @@ def test_candidate_cannot_enter_icon_registry_projection_without_authorization()
     snapshot["services"]["beta"] = deepcopy(snapshot["canonical_services"]["beta"])
     errors = validate_snapshot_contract(snapshot)
     assert any("Icon authorization projection mismatch" in error for error in errors)
-    assert any("icon_registry_service_count" in error for error in errors)
+    assert any("service_count does not match the Icon services projection" in error for error in errors)
 
 
 def test_review_required_view_cannot_be_promoted_to_canonical_service():
