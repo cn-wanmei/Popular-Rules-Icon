@@ -57,9 +57,13 @@ jobs:
           curl -fsSL --retry 3 --retry-all-errors --connect-timeout 10 --max-time 120 \
             "https://raw.githubusercontent.com/cn-wanmei/Popular-Rules-Collection/${SHA}/config/service_identity/canonical_services.json" \
             -o /tmp/collection/canonical_services.json
+          curl -fsSL --retry 3 --retry-all-errors --connect-timeout 10 --max-time 120 \
+            "https://raw.githubusercontent.com/cn-wanmei/Popular-Rules-Collection/${SHA}/rule/_index.yaml" \
+            -o /tmp/collection/_index.yaml
           python -m json.tool /tmp/collection/canonical_services.json >/dev/null
+          test -s /tmp/collection/_index.yaml
           echo "resolved Collection SHA=$SHA"
-          sha256sum /tmp/collection/canonical_services.json
+          sha256sum /tmp/collection/canonical_services.json /tmp/collection/_index.yaml
 
       - name: Canonical contract freshness compare
         id: compare
@@ -70,16 +74,21 @@ jobs:
 
           snap_path = Path("config/collection_identity_snapshot.json")
           contract_path = Path("/tmp/collection/canonical_services.json")
+          index_path = Path("/tmp/collection/_index.yaml")
           if not snap_path.is_file():
               raise SystemExit("missing config/collection_identity_snapshot.json")
           if not contract_path.is_file():
               raise SystemExit("missing Collection canonical identity contract")
+          if not index_path.is_file():
+              raise SystemExit("missing Collection current rule-index projection")
 
           snap = json.loads(snap_path.read_text(encoding="utf-8"))
           raw = contract_path.read_bytes()
+          index_raw = index_path.read_bytes()
           contract = json.loads(raw.decode("utf-8"))
           live_sha = Path("/tmp/collection/commit.sha").read_text(encoding="utf-8").strip()
           live_file_sha256 = hashlib.sha256(raw).hexdigest()
+          live_index_sha256 = hashlib.sha256(index_raw).hexdigest()
 
           if contract.get("schema") != "collection_service_identity_contract_v1" or contract.get("version") != 1:
               raise SystemExit("unsupported Collection canonical identity contract")
@@ -186,6 +195,15 @@ jobs:
               and pinned_baseline.get("path") == baseline_spec.get("path")
               and pinned_baseline.get("git_blob_sha1") == baseline_spec.get("blob_sha1")
           )
+          pinned_projection = snap.get("current_rule_projection") or {}
+          pinned_projection_sha = str(
+              pinned_projection.get("file_sha256") or pinned_projection.get("file_sha") or ""
+          )
+          projection_matches = (
+              pinned_projection.get("path") == "rule/_index.yaml"
+              and bool(pinned_projection.get("ref"))
+              and pinned_projection_sha == live_index_sha256
+          )
 
           drift_reasons = []
           if any(v["only_in_collection"] or v["only_in_snapshot"] for v in set_differences.values()):
@@ -200,6 +218,8 @@ jobs:
               drift_reasons.append("contract_metadata_or_counts")
           if not baseline_matches:
               drift_reasons.append("published_identity_baseline_pin")
+          if not projection_matches:
+              drift_reasons.append("current_rule_index_projection")
 
           drift = bool(drift_reasons)
           pinned_ref = str(pinned_source.get("ref") or "")
@@ -208,8 +228,12 @@ jobs:
               "schema": "icon_identity_freshness_v5",
               "live_collection_sha": live_sha,
               "live_contract_sha256": live_file_sha256,
+              "live_rule_index_sha256": live_index_sha256,
               "pinned_collection_ref": pinned_ref,
               "pinned_contract_sha256": pinned_sha,
+              "pinned_rule_projection_ref": pinned_projection.get("ref"),
+              "pinned_rule_projection_sha256": pinned_projection_sha,
+              "current_rule_projection_matches": projection_matches,
               "canonical_service_count": len(canonical),
               "icon_authorized_service_count": len(icon_authorized),
               "build_report_service_views": len(maps["build_report_service_views"]),
@@ -220,7 +244,7 @@ jobs:
               "collection_head_ahead_of_pin": head_ahead,
               "drift_reasons": drift_reasons,
               "drift": drift,
-              "note": "Canonical identity follows the pinned Collection contract. Current rule-index projection is informational and cannot retire canonical identities.",
+              "note": "Canonical identity follows the pinned Collection contract. Current rule-index bytes are separately pinned for release-lock compatibility; index omission cannot retire canonical identities.",
           }
           Path("reports").mkdir(parents=True, exist_ok=True)
           Path("reports/identity_freshness.json").write_text(
