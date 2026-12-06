@@ -166,6 +166,7 @@ jobs:
                       "category": name,
                       "only_in_collection": sorted(live_ids - pinned_ids),
                       "only_in_snapshot": sorted(pinned_ids - live_ids),
+                      "content_differs": True,
                   })
 
           pinned_source = snap.get("source") if isinstance(snap.get("source"), dict) else {}
