@@ -37,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Resolve Collection HEAD and fetch index
+      - name: Resolve Collection HEAD and fetch canonical identity contract
         run: |
           set -euo pipefail
           mkdir -p /tmp/collection
@@ -65,7 +65,7 @@ jobs:
           fi
           echo "$SHA" > /tmp/collection/commit.sha
           curl -fsSL --retry 3 --retry-all-errors --connect-timeout 10 --max-time 120 \
-            "https://raw.githubusercontent.com/cn-wanmei/Popular-Rules-Collection/${SHA}/rule/_index.yaml" \
+            "https://raw.githubusercontent.com/cn-wanmei/Popular-Rules-Collection/${SHA}/config/service_identity/canonical_services.json" \
             -o /tmp/collection/_index.yaml
           wc -c /tmp/collection/_index.yaml
           echo "resolved Collection SHA=$SHA"
@@ -83,7 +83,6 @@ jobs:
           python - <<'PY'
           import hashlib, json, os
           from pathlib import Path
-          import yaml
 
           snap_path = Path("config/collection_identity_snapshot.json")
           if not snap_path.is_file():
@@ -91,31 +90,29 @@ jobs:
 
           snap = json.loads(snap_path.read_text(encoding="utf-8"))
           raw = Path("/tmp/collection/_index.yaml").read_bytes()
-          index = yaml.safe_load(raw.decode("utf-8"))
+          contract = json.loads(raw.decode("utf-8"))
           live_sha = Path("/tmp/collection/commit.sha").read_text(encoding="utf-8").strip()
           live_file_sha256 = hashlib.sha256(raw).hexdigest()
 
-          if not isinstance(index, dict) or not isinstance(index.get("entries"), list):
-              raise SystemExit("Collection index missing entries[]")
-
+          if contract.get("schema") != "collection_service_identity_contract_v1":
+              raise SystemExit("Collection canonical identity contract has unexpected schema")
+          services = contract.get("services")
+          if not isinstance(services, dict) or len(services) < 300:
+              raise SystemExit("Collection canonical contract missing service identities")
           live = {}
-          for item in index["entries"]:
-              if not isinstance(item, dict):
-                  continue
-              if str(item.get("entity") or "service").lower() != "service":
-                  continue
-              sid = item.get("id") or item.get("service_id")
-              if sid is None or str(sid).strip() == "":
-                  continue
-              sid = str(sid)
-              live[sid] = {
-                  "id": sid,
+          for sid, item in services.items():
+              if not isinstance(item, dict) or item.get("identity_class") != "service":
+                  raise SystemExit(f"invalid canonical service record: {sid}")
+              live[str(sid)] = {
+                  "id": str(sid),
                   "display_name": str(item.get("display_name") or sid),
                   "provider": str(item.get("provider") or ""),
+                  "identity_status": str(item.get("identity_status") or ""),
+                  "icon_registry_required": item.get("icon_registry_required") is True,
               }
-
-          if len(live) < 10:
-              raise SystemExit(f"too few live services: {len(live)}")
+          live_icon_ids = {sid for sid, item in live.items() if item["icon_registry_required"]}
+          if len(live_icon_ids) < 300:
+              raise SystemExit(f"too few Icon-authorized services: {len(live_icon_ids)}")
 
           pinned_raw = snap.get("services") or {}
           pinned = {}
@@ -131,22 +128,26 @@ jobs:
                   else:
                       pinned[sid] = {"id": sid, "display_name": sid, "provider": ""}
 
+          pinned_icon_raw = snap.get("icon_service_ids")
+          if isinstance(pinned_icon_raw, list):
+              pinned_icon_ids = set(str(item) for item in pinned_icon_raw)
+          elif isinstance(pinned_icon_raw, dict):
+              pinned_icon_ids = set(str(item) for item in pinned_icon_raw)
+          else:
+              pinned_icon_ids = set(pinned)
           only_live = sorted(set(live) - set(pinned))
           only_pin = sorted(set(pinned) - set(live))
+          only_live_icon = sorted(live_icon_ids - pinned_icon_ids)
+          only_pin_icon = sorted(pinned_icon_ids - live_icon_ids)
           field_mismatches = []
           for sid in sorted(set(live) & set(pinned)):
               a, b = live[sid], pinned[sid]
-              for field in ("display_name", "provider"):
+              for field in ("display_name", "provider", "identity_status", "icon_registry_required"):
                   if a.get(field) != b.get(field):
-                      field_mismatches.append({
-                          "service_id": sid,
-                          "field": field,
-                          "live": a.get(field),
-                          "pinned": b.get(field),
-                      })
-                      if len(field_mismatches) >= 50:
+                      field_mismatches.append({"service_id": sid, "field": field, "live": a.get(field), "pinned": b.get(field)})
+                      if len(field_mismatches) >= 100:
                           break
-              if len(field_mismatches) >= 50:
+              if len(field_mismatches) >= 100:
                   break
 
           pinned_src = snap.get("source") if isinstance(snap.get("source"), dict) else {}
@@ -161,7 +162,10 @@ jobs:
           drift_reasons = []
           if only_live or only_pin:
               drift = True
-              drift_reasons.append("service_id_set")
+              drift_reasons.append("canonical_service_id_set")
+          if only_live_icon or only_pin_icon:
+              drift = True
+              drift_reasons.append("icon_authorization_set")
           if field_mismatches:
               drift = True
               drift_reasons.append("display_name_or_provider")
@@ -176,7 +180,8 @@ jobs:
 
           head_ahead = bool(pinned_ref and pinned_ref not in ("main", live_sha))
           # Informational only when content matches
-          content_match = (not only_live and not only_pin and not field_mismatches
+          content_match = (not only_live and not only_pin and not only_live_icon
+                           and not only_pin_icon and not field_mismatches
                            and pinned_file_sha256 and pinned_file_sha256 == live_file_sha256)
 
           report = {
@@ -186,10 +191,15 @@ jobs:
               "pinned_ref": pinned_ref,
               "pinned_file_sha256": pinned_file_sha256,
               "pinned_generated_at": snap.get("generated_at"),
-              "live_service_count": len(live),
-              "pinned_service_count": len(pinned),
+              "live_canonical_service_count": len(live),
+              "pinned_canonical_service_count": len(pinned),
+              "live_icon_authorized_service_count": len(live_icon_ids),
+              "pinned_icon_authorized_service_count": len(pinned_icon_ids),
+              "build_report_service_view_count": len(contract.get("build_report_service_views") or {}),
               "only_in_collection": only_live[:50],
               "only_in_snapshot": only_pin[:50],
+              "only_in_live_icon_authorization": only_live_icon[:50],
+              "only_in_snapshot_icon_authorization": only_pin_icon[:50],
               "field_mismatches": field_mismatches[:50],
               "collection_head_ahead_of_pin": head_ahead,
               "content_match": content_match,
@@ -210,7 +220,7 @@ jobs:
 
           print("DRIFT" if drift else "NO DRIFT")
           if head_ahead and content_match:
-              print("INFO: Collection HEAD moved but rule/_index.yaml content matches pin — no refresh")
+              print("INFO: Collection HEAD moved but config/service_identity/canonical_services.json content matches pin — no refresh")
           PY
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

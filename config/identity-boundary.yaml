@@ -1,26 +1,30 @@
-schema: icon_identity_boundary_consumer_v1
-version: 1
+schema: icon_identity_boundary_consumer_v2
+version: 2
 authority:
   repository: cn-wanmei/Popular-Rules-Collection
-  path: rule/_index.yaml
-  pinned_commit: 64169c51acfed420b8b02690714c58f4af728b29
-  source_file_sha: b2ea544ebf921ddc5ca3aa3f2137b7e943121a4d8169d1144b3186de8953873d
+  path: config/service_identity/canonical_services.json
+  pinned_commit: e7446c21014b2f56e1c7df8c778519e4227752d7
+  source_file_sha256: 046ed191636b3eb00e96cda783e95193d0e2959746884a3b383553256994ae09
+  contract_schema: collection_service_identity_contract_v1
   selection:
-    include_entity: service
-  imported_fields:
-    - service_id
-    - display_name
-    - provider
+    include_identity_class: service
+    require_canonical: true
 consumer_rules:
-  icon_registry_is_not_identity_authority: true
-  registry_service_id_must_exist_in_snapshot: true
+  collection_contract_is_identity_authority: true
+  rule_index_is_projection_only: true
+  build_report_view_is_not_identity_authority: true
+  registry_service_id_must_exist_in_canonical_services: true
+  registry_record_requires_icon_registry_required: true
   registry_name_must_equal_canonical_display_name: true
   registry_provider_must_equal_canonical_provider: true
-  aggregate_or_category_ids_do_not_count_as_services: true
+  aliases_do_not_get_independent_service_icons: true
+  provider_aggregates_do_not_count_as_service_icons: true
+  unreviewed_build_views_are_not_canonical_services: true
   shared_visual_asset_does_not_merge_service_ids: true
-  seed_must_exist_for_production_registry: true
 migration:
   current_mode: strict
-  last_verified_collection_commit: 64169c51acfed420b8b02690714c58f4af728b29
-  target_mode: strict
-  normalize_registry_before_strict: true
+  last_verified_contract_commit: e7446c21014b2f56e1c7df8c778519e4227752d7
+  canonical_service_count: 410
+  icon_registry_required_service_count: 394
+  build_report_service_view_count: 456
+  no_implicit_retirement: true

@@ -1,58 +1,39 @@
-# Service Identity Boundary
+# Canonical Service Identity Boundary
 
-> **Status: Current (Final for V6 clean production)**  
-> Authority: Collection `rule/_index.yaml` · Icon `config/collection_identity_snapshot.json` · `config/release-pointers.yaml`  
-> Historical phase checklist below is retained only as completed record — not as open work.
+> **Status: Consumer migration to independent Collection identity contract**  
+> Canonical authority: Collection `config/service_identity/canonical_services.json`  
+> Icon snapshot: `config/collection_identity_snapshot.json`  
+> Production / rollback: `config/release-pointers.yaml`
 
-## Authority
+## Authority and projection
 
-**Popular-Rules-Collection** is the sole authority for canonical service identity (`service_id`, `display_name`, `provider`).
+Collection's canonical identity contract is authoritative for service ID, display name, provider, alias, aggregate, review status, and eligibility.
 
-Icon Registry is an **identity consumer**. It must not rename, merge, invent, or reinterpret Collection services.
+`rule/_index.yaml` is only a generated human rule-directory projection. A service missing from its direct `entity: service` entries is not thereby retired. Build Report `views.services` is a view inventory, not a canonical service registry.
 
-Pinned consumer snapshot:
+## Reconciled counts
 
-| Field | SSOT |
-|-------|------|
-| Collection identity | `rule/_index.yaml` (entity=service only) |
-| Icon pinned snapshot | `config/collection_identity_snapshot.json` |
-| Production / rollback | `config/release-pointers.yaml` |
+| Population | Count |
+|---|---:|
+| Canonical service identities | 410 |
+| Established legacy services | 394 |
+| Newly declared service candidates | 16 |
+| Icon Registry / V6-eligible services now | 394 |
+| Build Report service views | 456 |
+| Explicit aliases among the 456 view IDs | 2 |
+| Domestic aggregate among the 456 view IDs | 1 |
+| Review-required view IDs | 43 |
+| Legacy services still direct in current rule index | 179 |
+| Legacy services absent from current direct index | 215 |
 
-## Invariants
+All 394 pre-existing Icon Registry services remain canonical and release-eligible. The 16 new candidates are canonical service identities but remain Icon-deferred until registry evidence and assets are approved. Aliases, aggregates, and review-required IDs are not independent Icon services.
 
-- file stem == `service_id`
-- `service_id` exists in the pinned Collection snapshot
-- registry name == Collection `display_name`
-- registry provider == Collection `provider`
-- aggregate/category entries never count as canonical service coverage
-- shared image bytes do not imply shared service identity
+## Release invariant
 
-## Final state (Clean V6)
+- Registry filenames and `service_id` equal the canonical ID.
+- Registry names and providers match Collection's canonical fields.
+- A Registry record must be explicitly eligible through `icon_registry_required`.
+- V6 production and rollback manifests are checked against `icon_service_ids`, not every canonical service.
+- No identity deletion, alias merge, manifest mutation, or production/rollback pointer change is implied by this consumer migration.
 
-| Phase | Outcome |
-|-------|---------|
-| A — Contract | **complete** |
-| B — Pinned snapshot + report gate | **complete** |
-| C — Registry normalization | **complete** (clean production registry) |
-| D — Asset identity review | **complete** (orphan production identities removed; audit retained) |
-| E — Strict CI | **complete** (V6 strict gates in PR CI / release writer) |
-
-See also:
-
-- `docs/PRODUCTION_IDENTITY_AUDIT_2026-09-30.md`
-- `README.md` (system boundaries; no handwritten coverage counts)
-
-## Freshness (consumer obligation)
-
-Collection remains identity authority. Icon must keep the pinned snapshot **verifiably fresh**:
-
-```text
-Collection rule/_index.yaml
-        ↓
-compare to config/collection_identity_snapshot.json
-        ↓
-NO DRIFT → PASS
-DRIFT    → open sync PR (scripts/sync_collection_identity_snapshot.py)
-```
-
-Do not treat a matching service *count* alone as proof of identity currency — always compare content / source ref.
+The current production and rollback pointers remain unchanged until an independent release review authorizes any future V6 promotion.
