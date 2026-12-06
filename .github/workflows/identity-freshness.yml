@@ -67,6 +67,8 @@ jobs:
 
       - name: Canonical contract freshness compare
         id: compare
+        env:
+          DISPATCH_COLLECTION_SHA: ${{ github.event.client_payload.collection_sha || '' }}
         run: |
           python - <<'PY'
           import hashlib, json, os
@@ -204,6 +206,13 @@ jobs:
               and bool(pinned_projection.get("ref"))
               and pinned_projection_sha == live_index_sha256
           )
+          dispatch_collection_sha = os.environ.get("DISPATCH_COLLECTION_SHA", "").strip()
+          pinned_projection_ref = str(pinned_projection.get("ref") or "")
+          dispatch_pin_refresh_required = (
+              bool(dispatch_collection_sha)
+              and dispatch_collection_sha == live_sha
+              and (pinned_ref != live_sha or pinned_projection_ref != live_sha)
+          )
 
           drift_reasons = []
           if any(v["only_in_collection"] or v["only_in_snapshot"] for v in set_differences.values()):
@@ -220,6 +229,11 @@ jobs:
               drift_reasons.append("published_identity_baseline_pin")
           if not projection_matches:
               drift_reasons.append("current_rule_index_projection")
+          if dispatch_pin_refresh_required:
+              # Collection dispatches only after an identity-input push. Refresh
+              # immutable commit refs to the post-merge main SHA even when the
+              # underlying file hashes did not change (e.g. squash merge).
+              drift_reasons.append("collection_dispatch_commit_pin")
 
           drift = bool(drift_reasons)
           pinned_ref = str(pinned_source.get("ref") or "")
@@ -231,9 +245,11 @@ jobs:
               "live_rule_index_sha256": live_index_sha256,
               "pinned_collection_ref": pinned_ref,
               "pinned_contract_sha256": pinned_sha,
-              "pinned_rule_projection_ref": pinned_projection.get("ref"),
+              "pinned_rule_projection_ref": pinned_projection_ref,
               "pinned_rule_projection_sha256": pinned_projection_sha,
               "current_rule_projection_matches": projection_matches,
+              "dispatch_collection_sha": dispatch_collection_sha or None,
+              "dispatch_pin_refresh_required": dispatch_pin_refresh_required,
               "canonical_service_count": len(canonical),
               "icon_authorized_service_count": len(icon_authorized),
               "build_report_service_views": len(maps["build_report_service_views"]),
