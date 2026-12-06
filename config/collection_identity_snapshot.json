@@ -1,13 +1,13 @@
 {
   "schema": "collection_icon_identity_snapshot_v1",
-  "version": 35,
+  "version": 36,
   "source": {
     "repository": "cn-wanmei/Popular-Rules-Collection",
-    "ref": "265b4d35ead75868e9a82072ba9ef503a961fcc6",
+    "ref": "96992da1fafe456795cc56714b10e7c2fc649d7a",
     "path": "rule/_index.yaml",
-    "git_blob_sha1": "1ac1e6339bafe1f2dffafd61c4e604bcc55ab2af",
-    "file_sha256": "32a0e0262a159a86b13eba2e102b3e2fecaea9853ca15bce393320cc8b35ec36",
-    "file_sha": "32a0e0262a159a86b13eba2e102b3e2fecaea9853ca15bce393320cc8b35ec36",
+    "git_blob_sha1": "834cae65773587f646e7e67be56063f39947701e",
+    "file_sha256": "3e4fa37f6055aa660b6f4703a223d564a9750112003018221ffa971790fd7edb",
+    "file_sha": "3e4fa37f6055aa660b6f4703a223d564a9750112003018221ffa971790fd7edb",
     "selection": {
       "include_entity": "service",
       "exclude_entities": [
@@ -18,18 +18,12 @@
       ]
     }
   },
-  "service_count": 394,
+  "service_count": 179,
   "services": {
     "12306": {
       "id": "12306",
       "display_name": "12306",
       "provider": "12306",
-      "entity": "service"
-    },
-    "37games": {
-      "id": "37games",
-      "display_name": "三七互娱",
-      "provider": "37games",
       "entity": "service"
     },
     "abc": {
@@ -42,24 +36,6 @@
       "id": "acfun",
       "display_name": "AcFun",
       "provider": "acfun",
-      "entity": "service"
-    },
-    "adobe-firefly": {
-      "id": "adobe-firefly",
-      "display_name": "Adobe Firefly",
-      "provider": "adobe",
-      "entity": "service"
-    },
-    "adobe-fonts": {
-      "id": "adobe-fonts",
-      "display_name": "Adobe Fonts",
-      "provider": "adobe",
-      "entity": "service"
-    },
-    "adobe-stock": {
-      "id": "adobe-stock",
-      "display_name": "Adobe Stock",
-      "provider": "adobe",
       "entity": "service"
     },
     "airbnb": {
@@ -77,12 +53,6 @@
     "alibabacloud": {
       "id": "alibabacloud",
       "display_name": "Alibaba Cloud",
-      "provider": "alibaba",
-      "entity": "service"
-    },
-    "aliexpress": {
-      "id": "aliexpress",
-      "display_name": "AliExpress",
       "provider": "alibaba",
       "entity": "service"
     },
@@ -116,27 +86,9 @@
       "provider": "alibaba",
       "entity": "service"
     },
-    "fliggy": {
-      "id": "fliggy",
-      "display_name": "Fliggy",
-      "provider": "alibaba",
-      "entity": "service"
-    },
     "gaode": {
       "id": "gaode",
       "display_name": "Gaode",
-      "provider": "alibaba",
-      "entity": "service"
-    },
-    "lazada": {
-      "id": "lazada",
-      "display_name": "Lazada",
-      "provider": "alibaba",
-      "entity": "service"
-    },
-    "taobao": {
-      "id": "taobao",
-      "display_name": "Taobao",
       "provider": "alibaba",
       "entity": "service"
     },
@@ -158,27 +110,9 @@
       "provider": "alibaba",
       "entity": "service"
     },
-    "amazonmusic": {
-      "id": "amazonmusic",
-      "display_name": "Amazon Music",
-      "provider": "amazon",
-      "entity": "service"
-    },
-    "audible": {
-      "id": "audible",
-      "display_name": "Audible",
-      "provider": "amazon",
-      "entity": "service"
-    },
     "aws": {
       "id": "aws",
       "display_name": "AWS",
-      "provider": "amazon",
-      "entity": "service"
-    },
-    "goodreads": {
-      "id": "goodreads",
-      "display_name": "Goodreads",
       "provider": "amazon",
       "entity": "service"
     },
@@ -194,36 +128,6 @@
       "provider": "amazon",
       "entity": "service"
     },
-    "amd": {
-      "id": "amd",
-      "display_name": "AMD",
-      "provider": "amd",
-      "entity": "service"
-    },
-    "anjuke": {
-      "id": "anjuke",
-      "display_name": "安居客",
-      "provider": "anjuke",
-      "entity": "service"
-    },
-    "anker": {
-      "id": "anker",
-      "display_name": "安克创新",
-      "provider": "anker",
-      "entity": "service"
-    },
-    "anthropic-claude": {
-      "id": "anthropic-claude",
-      "display_name": "Claude",
-      "provider": "anthropic",
-      "entity": "service"
-    },
-    "anthropic-platform": {
-      "id": "anthropic-platform",
-      "display_name": "Anthropic Platform",
-      "provider": "anthropic",
-      "entity": "service"
-    },
     "anthropic": {
       "id": "anthropic",
       "display_name": "Anthropic",
@@ -234,12 +138,6 @@
       "id": "claude",
       "display_name": "Claude",
       "provider": "anthropic",
-      "entity": "service"
-    },
-    "applebooks": {
-      "id": "applebooks",
-      "display_name": "Apple Books",
-      "provider": "apple",
       "entity": "service"
     },
     "appledev": {
@@ -266,12 +164,6 @@
       "provider": "apple",
       "entity": "service"
     },
-    "applemaps": {
-      "id": "applemaps",
-      "display_name": "Apple Maps",
-      "provider": "apple",
-      "entity": "service"
-    },
     "applemedia": {
       "id": "applemedia",
       "display_name": "Apple Media",
@@ -287,12 +179,6 @@
     "applenews": {
       "id": "applenews",
       "display_name": "Apple News",
-      "provider": "apple",
-      "entity": "service"
-    },
-    "applepodcasts": {
-      "id": "applepodcasts",
-      "display_name": "Apple Podcasts",
       "provider": "apple",
       "entity": "service"
     },
@@ -326,34 +212,10 @@
       "provider": "apple",
       "entity": "service"
     },
-    "siri": {
-      "id": "siri",
-      "display_name": "Siri",
-      "provider": "apple",
-      "entity": "service"
-    },
     "testflight": {
       "id": "testflight",
       "display_name": "TestFlight",
       "provider": "apple",
-      "entity": "service"
-    },
-    "arista": {
-      "id": "arista",
-      "display_name": "Arista",
-      "provider": "arista",
-      "entity": "service"
-    },
-    "arm": {
-      "id": "arm",
-      "display_name": "Arm",
-      "provider": "arm",
-      "entity": "service"
-    },
-    "asml": {
-      "id": "asml",
-      "display_name": "ASML",
-      "provider": "asml",
       "entity": "service"
     },
     "atlassian": {
@@ -368,52 +230,10 @@
       "provider": "atlassian",
       "entity": "service"
     },
-    "atour": {
-      "id": "atour",
-      "display_name": "亚朵",
-      "provider": "atour",
-      "entity": "service"
-    },
-    "autodesk": {
-      "id": "autodesk",
-      "display_name": "Autodesk",
-      "provider": "autodesk",
-      "entity": "service"
-    },
-    "autohome": {
-      "id": "autohome",
-      "display_name": "汽车之家",
-      "provider": "autohome",
-      "entity": "service"
-    },
     "bahamut": {
       "id": "bahamut",
       "display_name": "Bahamut",
       "provider": "bahamut",
-      "entity": "service"
-    },
-    "baichuan": {
-      "id": "baichuan",
-      "display_name": "百川智能",
-      "provider": "baichuan",
-      "entity": "service"
-    },
-    "baidu-zhidao": {
-      "id": "baidu-zhidao",
-      "display_name": "百度知道",
-      "provider": "baidu",
-      "entity": "service"
-    },
-    "baidumaps": {
-      "id": "baidumaps",
-      "display_name": "Baidu Maps",
-      "provider": "baidu",
-      "entity": "service"
-    },
-    "baidunetdisk": {
-      "id": "baidunetdisk",
-      "display_name": "Baidu Netdisk",
-      "provider": "baidu",
       "entity": "service"
     },
     "baidutieba": {
@@ -422,22 +242,10 @@
       "provider": "baidu",
       "entity": "service"
     },
-    "baiduwenku": {
-      "id": "baiduwenku",
-      "display_name": "百度文库",
-      "provider": "baidu",
-      "entity": "service"
-    },
     "bbc": {
       "id": "bbc",
       "display_name": "BBC",
       "provider": "bbc",
-      "entity": "service"
-    },
-    "beike": {
-      "id": "beike",
-      "display_name": "贝壳",
-      "provider": "beike",
       "entity": "service"
     },
     "bilibili": {
@@ -452,22 +260,10 @@
       "provider": "binance",
       "entity": "service"
     },
-    "birentech": {
-      "id": "birentech",
-      "display_name": "壁仞科技",
-      "provider": "birentech",
-      "entity": "service"
-    },
     "battlenet": {
       "id": "battlenet",
       "display_name": "Battle.net",
       "provider": "blizzard",
-      "entity": "service"
-    },
-    "block": {
-      "id": "block",
-      "display_name": "Block",
-      "provider": "block",
       "entity": "service"
     },
     "bluesky": {
@@ -494,30 +290,6 @@
       "provider": "booking",
       "entity": "service"
     },
-    "boss": {
-      "id": "boss",
-      "display_name": "BOSS直聘",
-      "provider": "boss",
-      "entity": "service"
-    },
-    "broadcom": {
-      "id": "broadcom",
-      "display_name": "Broadcom",
-      "provider": "broadcom",
-      "entity": "service"
-    },
-    "byd": {
-      "id": "byd",
-      "display_name": "BYD",
-      "provider": "byd",
-      "entity": "service"
-    },
-    "capcut": {
-      "id": "capcut",
-      "display_name": "剪映/CapCut",
-      "provider": "bytedance",
-      "entity": "service"
-    },
     "doubao": {
       "id": "doubao",
       "display_name": "Doubao",
@@ -536,64 +308,16 @@
       "provider": "bytedance",
       "entity": "service"
     },
-    "jianying": {
-      "id": "jianying",
-      "display_name": "Jianying",
-      "provider": "bytedance",
-      "entity": "service"
-    },
-    "lark": {
-      "id": "lark",
-      "display_name": "Lark",
-      "provider": "bytedance",
-      "entity": "service"
-    },
     "tiktok": {
       "id": "tiktok",
       "display_name": "TikTok",
       "provider": "bytedance",
       "entity": "service"
     },
-    "toutiao": {
-      "id": "toutiao",
-      "display_name": "Toutiao",
-      "provider": "bytedance",
-      "entity": "service"
-    },
-    "volcengine": {
-      "id": "volcengine",
-      "display_name": "火山引擎",
-      "provider": "bytedance",
-      "entity": "service"
-    },
-    "xigua": {
-      "id": "xigua",
-      "display_name": "Xigua Video",
-      "provider": "bytedance",
-      "entity": "service"
-    },
-    "cadence": {
-      "id": "cadence",
-      "display_name": "Cadence",
-      "provider": "cadence",
-      "entity": "service"
-    },
-    "cambricon": {
-      "id": "cambricon",
-      "display_name": "寒武纪",
-      "provider": "cambricon",
-      "entity": "service"
-    },
     "canva": {
       "id": "canva",
       "display_name": "Canva",
       "provider": "canva",
-      "entity": "service"
-    },
-    "caocao": {
-      "id": "caocao",
-      "display_name": "曹操出行",
-      "provider": "caocao",
       "entity": "service"
     },
     "ccb": {
@@ -632,34 +356,10 @@
       "provider": "chinaunicom",
       "entity": "service"
     },
-    "cisco": {
-      "id": "cisco",
-      "display_name": "Cisco",
-      "provider": "cisco",
-      "entity": "service"
-    },
     "cmb": {
       "id": "cmb",
       "display_name": "China Merchants Bank",
       "provider": "cmb",
-      "entity": "service"
-    },
-    "coinbase": {
-      "id": "coinbase",
-      "display_name": "Coinbase",
-      "provider": "coinbase",
-      "entity": "service"
-    },
-    "coupang": {
-      "id": "coupang",
-      "display_name": "Coupang",
-      "provider": "coupang",
-      "entity": "service"
-    },
-    "crowdstrike": {
-      "id": "crowdstrike",
-      "display_name": "CrowdStrike",
-      "provider": "crowdstrike",
       "entity": "service"
     },
     "ctrip": {
@@ -668,52 +368,16 @@
       "provider": "ctrip",
       "entity": "service"
     },
-    "ctyun": {
-      "id": "ctyun",
-      "display_name": "天翼云",
-      "provider": "ctyun",
-      "entity": "service"
-    },
     "cursor": {
       "id": "cursor",
       "display_name": "Cursor",
       "provider": "cursor",
       "entity": "service"
     },
-    "dahua": {
-      "id": "dahua",
-      "display_name": "大华股份",
-      "provider": "dahua",
-      "entity": "service"
-    },
-    "dassault": {
-      "id": "dassault",
-      "display_name": "Dassault Systèmes",
-      "provider": "dassault",
-      "entity": "service"
-    },
-    "databricks": {
-      "id": "databricks",
-      "display_name": "Databricks",
-      "provider": "databricks",
-      "entity": "service"
-    },
-    "datadog": {
-      "id": "datadog",
-      "display_name": "Datadog",
-      "provider": "datadog",
-      "entity": "service"
-    },
     "deepseek": {
       "id": "deepseek",
       "display_name": "DeepSeek",
       "provider": "deepseek",
-      "entity": "service"
-    },
-    "dell": {
-      "id": "dell",
-      "display_name": "Dell",
-      "provider": "dell",
       "entity": "service"
     },
     "dewu": {
@@ -752,12 +416,6 @@
       "provider": "disney",
       "entity": "service"
     },
-    "dji": {
-      "id": "dji",
-      "display_name": "大疆",
-      "provider": "dji",
-      "entity": "service"
-    },
     "docker": {
       "id": "docker",
       "display_name": "Docker",
@@ -770,12 +428,6 @@
       "provider": "douyu",
       "entity": "service"
     },
-    "dreame": {
-      "id": "dreame",
-      "display_name": "追觅",
-      "provider": "dreame",
-      "entity": "service"
-    },
     "dropbox": {
       "id": "dropbox",
       "display_name": "Dropbox",
@@ -786,12 +438,6 @@
       "id": "ea",
       "display_name": "Electronic Arts",
       "provider": "ea",
-      "entity": "service"
-    },
-    "eastmoney": {
-      "id": "eastmoney",
-      "display_name": "东方财富",
-      "provider": "eastmoney",
       "entity": "service"
     },
     "ebay": {
@@ -818,40 +464,10 @@
       "provider": "epic",
       "entity": "service"
     },
-    "epicgames": {
-      "id": "epicgames",
-      "display_name": "Epic Games",
-      "provider": "epicgames",
-      "entity": "service"
-    },
-    "equinix": {
-      "id": "equinix",
-      "display_name": "Equinix",
-      "provider": "equinix",
-      "entity": "service"
-    },
-    "ericsson": {
-      "id": "ericsson",
-      "display_name": "Ericsson",
-      "provider": "ericsson",
-      "entity": "service"
-    },
     "figma": {
       "id": "figma",
       "display_name": "Figma",
       "provider": "figma",
-      "entity": "service"
-    },
-    "fortinet": {
-      "id": "fortinet",
-      "display_name": "Fortinet",
-      "provider": "fortinet",
-      "entity": "service"
-    },
-    "fujitsu": {
-      "id": "fujitsu",
-      "display_name": "Fujitsu",
-      "provider": "fujitsu",
       "entity": "service"
     },
     "garena": {
@@ -866,12 +482,6 @@
       "provider": "gitlab",
       "entity": "service"
     },
-    "globalfoundries": {
-      "id": "globalfoundries",
-      "display_name": "GlobalFoundries",
-      "provider": "globalfoundries",
-      "entity": "service"
-    },
     "firebase": {
       "id": "firebase",
       "display_name": "Firebase",
@@ -884,129 +494,9 @@
       "provider": "google",
       "entity": "service"
     },
-    "gmail": {
-      "id": "gmail",
-      "display_name": "Gmail",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-calendar": {
-      "id": "google-calendar",
-      "display_name": "Google Calendar",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-chat": {
-      "id": "google-chat",
-      "display_name": "Google Chat",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-contacts": {
-      "id": "google-contacts",
-      "display_name": "Google Contacts",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-docs": {
-      "id": "google-docs",
-      "display_name": "Google Docs",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-earth": {
-      "id": "google-earth",
-      "display_name": "Google Earth",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-forms": {
-      "id": "google-forms",
-      "display_name": "Google Forms",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-groups": {
-      "id": "google-groups",
-      "display_name": "Google Groups",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-maps": {
-      "id": "google-maps",
-      "display_name": "Google Maps",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-meet": {
-      "id": "google-meet",
-      "display_name": "Google Meet",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-news": {
-      "id": "google-news",
-      "display_name": "Google News",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-photos": {
-      "id": "google-photos",
-      "display_name": "Google Photos",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-play": {
-      "id": "google-play",
-      "display_name": "Google Play",
-      "provider": "google",
-      "entity": "service"
-    },
     "google-search": {
       "id": "google-search",
       "display_name": "Google Search",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-sheets": {
-      "id": "google-sheets",
-      "display_name": "Google Sheets",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-sites": {
-      "id": "google-sites",
-      "display_name": "Google Sites",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-slides": {
-      "id": "google-slides",
-      "display_name": "Google Slides",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-vids": {
-      "id": "google-vids",
-      "display_name": "Google Vids",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-voice": {
-      "id": "google-voice",
-      "display_name": "Google Voice",
-      "provider": "google",
-      "entity": "service"
-    },
-    "google-workspace-studio": {
-      "id": "google-workspace-studio",
-      "display_name": "Google Workspace Studio",
-      "provider": "google",
-      "entity": "service"
-    },
-    "googlecloud": {
-      "id": "googlecloud",
-      "display_name": "Google Cloud",
       "provider": "google",
       "entity": "service"
     },
@@ -1052,22 +542,10 @@
       "provider": "google",
       "entity": "service"
     },
-    "grab": {
-      "id": "grab",
-      "display_name": "Grab",
-      "provider": "grab",
-      "entity": "service"
-    },
     "groq": {
       "id": "groq",
       "display_name": "Groq",
       "provider": "groq",
-      "entity": "service"
-    },
-    "haier": {
-      "id": "haier",
-      "display_name": "海尔智家",
-      "provider": "haier",
       "entity": "service"
     },
     "hbo": {
@@ -1076,76 +554,16 @@
       "provider": "hbo",
       "entity": "service"
     },
-    "hellobike": {
-      "id": "hellobike",
-      "display_name": "哈啰",
-      "provider": "hellobike",
-      "entity": "service"
-    },
-    "heytap": {
-      "id": "heytap",
-      "display_name": "HeyTap",
-      "provider": "heytap",
-      "entity": "service"
-    },
-    "hikvision": {
-      "id": "hikvision",
-      "display_name": "海康威视",
-      "provider": "hikvision",
-      "entity": "service"
-    },
     "himalaya": {
       "id": "himalaya",
       "display_name": "Himalaya",
       "provider": "himalaya",
       "entity": "service"
     },
-    "hitachi": {
-      "id": "hitachi",
-      "display_name": "Hitachi",
-      "provider": "hitachi",
-      "entity": "service"
-    },
-    "honor": {
-      "id": "honor",
-      "display_name": "Honor",
-      "provider": "honor",
-      "entity": "service"
-    },
-    "hpe": {
-      "id": "hpe",
-      "display_name": "HPE",
-      "provider": "hpe",
-      "entity": "service"
-    },
-    "huawei-appgallery": {
-      "id": "huawei-appgallery",
-      "display_name": "华为应用市场",
-      "provider": "huawei",
-      "entity": "service"
-    },
-    "huawei-cloud": {
-      "id": "huawei-cloud",
-      "display_name": "Huawei Cloud",
-      "provider": "huawei",
-      "entity": "service"
-    },
-    "hubspot": {
-      "id": "hubspot",
-      "display_name": "HubSpot",
-      "provider": "hubspot",
-      "entity": "service"
-    },
     "huggingface": {
       "id": "huggingface",
       "display_name": "Hugging Face",
       "provider": "huggingface",
-      "entity": "service"
-    },
-    "huolala": {
-      "id": "huolala",
-      "display_name": "货拉拉",
-      "provider": "huolala",
       "entity": "service"
     },
     "huya": {
@@ -1160,40 +578,10 @@
       "provider": "ibm",
       "entity": "service"
     },
-    "ibm": {
-      "id": "ibm",
-      "display_name": "IBM",
-      "provider": "ibm",
-      "entity": "service"
-    },
     "icbc": {
       "id": "icbc",
       "display_name": "Industrial and Commercial Bank of China",
       "provider": "icbc",
-      "entity": "service"
-    },
-    "iflytek": {
-      "id": "iflytek",
-      "display_name": "科大讯飞",
-      "provider": "iflytek",
-      "entity": "service"
-    },
-    "intel": {
-      "id": "intel",
-      "display_name": "Intel",
-      "provider": "intel",
-      "entity": "service"
-    },
-    "internlm": {
-      "id": "internlm",
-      "display_name": "书生InternLM",
-      "provider": "internlm",
-      "entity": "service"
-    },
-    "intuit": {
-      "id": "intuit",
-      "display_name": "Intuit",
-      "provider": "intuit",
       "entity": "service"
     },
     "iqiyi": {
@@ -1208,58 +596,16 @@
       "provider": "jetbrains",
       "entity": "service"
     },
-    "jd-cloud": {
-      "id": "jd-cloud",
-      "display_name": "JD Cloud",
-      "provider": "jingdong",
-      "entity": "service"
-    },
-    "jdcloud": {
-      "id": "jdcloud",
-      "display_name": "京东云",
-      "provider": "jingdong",
-      "entity": "service"
-    },
     "jingdong": {
       "id": "jingdong",
       "display_name": "JingDong",
       "provider": "jingdong",
       "entity": "service"
     },
-    "kakao": {
-      "id": "kakao",
-      "display_name": "Kakao",
-      "provider": "kakao",
-      "entity": "service"
-    },
     "kakaotalk": {
       "id": "kakaotalk",
       "display_name": "KakaoTalk",
       "provider": "kakaotalk",
-      "entity": "service"
-    },
-    "kingdee": {
-      "id": "kingdee",
-      "display_name": "金蝶",
-      "provider": "kingdee",
-      "entity": "service"
-    },
-    "wps": {
-      "id": "wps",
-      "display_name": "WPS",
-      "provider": "kingsoft",
-      "entity": "service"
-    },
-    "kla": {
-      "id": "kla",
-      "display_name": "KLA",
-      "provider": "kla",
-      "entity": "service"
-    },
-    "kuaishou-open": {
-      "id": "kuaishou-open",
-      "display_name": "快手开放平台",
-      "provider": "kuaishou",
       "entity": "service"
     },
     "kuaishou": {
@@ -1274,28 +620,10 @@
       "provider": "kugou",
       "entity": "service"
     },
-    "kunlunxin": {
-      "id": "kunlunxin",
-      "display_name": "昆仑芯",
-      "provider": "kunlunxin",
-      "entity": "service"
-    },
     "kuwo": {
       "id": "kuwo",
       "display_name": "Kuwo",
       "provider": "kuwo",
-      "entity": "service"
-    },
-    "lamresearch": {
-      "id": "lamresearch",
-      "display_name": "Lam Research",
-      "provider": "lamresearch",
-      "entity": "service"
-    },
-    "lenovo": {
-      "id": "lenovo",
-      "display_name": "Lenovo",
-      "provider": "lenovo",
       "entity": "service"
     },
     "letv": {
@@ -1304,52 +632,16 @@
       "provider": "letv",
       "entity": "service"
     },
-    "lg": {
-      "id": "lg",
-      "display_name": "LG",
-      "provider": "lg",
-      "entity": "service"
-    },
     "line": {
       "id": "line",
       "display_name": "LINE",
       "provider": "line",
       "entity": "service"
     },
-    "linecorp": {
-      "id": "linecorp",
-      "display_name": "LINE",
-      "provider": "linecorp",
-      "entity": "service"
-    },
-    "lufax": {
-      "id": "lufax",
-      "display_name": "陆金所",
-      "provider": "lufax",
-      "entity": "service"
-    },
-    "manbang": {
-      "id": "manbang",
-      "display_name": "满帮",
-      "provider": "manbang",
-      "entity": "service"
-    },
-    "mediatek": {
-      "id": "mediatek",
-      "display_name": "MediaTek",
-      "provider": "mediatek",
-      "entity": "service"
-    },
     "meituan": {
       "id": "meituan",
       "display_name": "Meituan",
       "provider": "meituan",
-      "entity": "service"
-    },
-    "mercadolibre": {
-      "id": "mercadolibre",
-      "display_name": "Mercado Libre",
-      "provider": "mercadolibre",
       "entity": "service"
     },
     "facebook": {
@@ -1380,18 +672,6 @@
       "id": "whatsapp",
       "display_name": "WhatsApp",
       "provider": "meta",
-      "entity": "service"
-    },
-    "mgtv": {
-      "id": "mgtv",
-      "display_name": "芒果TV",
-      "provider": "mgtv",
-      "entity": "service"
-    },
-    "micron": {
-      "id": "micron",
-      "display_name": "Micron",
-      "provider": "micron",
       "entity": "service"
     },
     "azure": {
@@ -1436,75 +716,9 @@
       "provider": "microsoft",
       "entity": "service"
     },
-    "ms365-excel": {
-      "id": "ms365-excel",
-      "display_name": "Excel",
-      "provider": "microsoft",
-      "entity": "service"
-    },
-    "ms365-loop": {
-      "id": "ms365-loop",
-      "display_name": "Loop",
-      "provider": "microsoft",
-      "entity": "service"
-    },
-    "ms365-mesh": {
-      "id": "ms365-mesh",
-      "display_name": "Mesh",
-      "provider": "microsoft",
-      "entity": "service"
-    },
-    "ms365-onenote": {
-      "id": "ms365-onenote",
-      "display_name": "OneNote",
-      "provider": "microsoft",
-      "entity": "service"
-    },
-    "ms365-planner": {
-      "id": "ms365-planner",
-      "display_name": "Planner",
-      "provider": "microsoft",
-      "entity": "service"
-    },
-    "ms365-powerpoint": {
-      "id": "ms365-powerpoint",
-      "display_name": "PowerPoint",
-      "provider": "microsoft",
-      "entity": "service"
-    },
-    "ms365-word": {
-      "id": "ms365-word",
-      "display_name": "Word",
-      "provider": "microsoft",
-      "entity": "service"
-    },
-    "office": {
-      "id": "office",
-      "display_name": "Microsoft Office",
-      "provider": "microsoft",
-      "entity": "service"
-    },
     "onedrive": {
       "id": "onedrive",
       "display_name": "OneDrive",
-      "provider": "microsoft",
-      "entity": "service"
-    },
-    "outlook": {
-      "id": "outlook",
-      "display_name": "Microsoft Outlook",
-      "provider": "microsoft",
-      "entity": "service"
-    },
-    "powerbi": {
-      "id": "powerbi",
-      "display_name": "Power BI",
-      "provider": "microsoft",
-      "entity": "service"
-    },
-    "sharepoint": {
-      "id": "sharepoint",
-      "display_name": "SharePoint",
       "provider": "microsoft",
       "entity": "service"
     },
@@ -1520,57 +734,9 @@
       "provider": "microsoft",
       "entity": "service"
     },
-    "migu": {
-      "id": "migu",
-      "display_name": "咪咕",
-      "provider": "migu",
-      "entity": "service"
-    },
-    "minimax": {
-      "id": "minimax",
-      "display_name": "MiniMax",
-      "provider": "minimax",
-      "entity": "service"
-    },
-    "mongodb": {
-      "id": "mongodb",
-      "display_name": "MongoDB",
-      "provider": "mongodb",
-      "entity": "service"
-    },
-    "moonshot": {
-      "id": "moonshot",
-      "display_name": "月之暗面",
-      "provider": "moonshot",
-      "entity": "service"
-    },
-    "nec": {
-      "id": "nec",
-      "display_name": "NEC",
-      "provider": "nec",
-      "entity": "service"
-    },
-    "netapp": {
-      "id": "netapp",
-      "display_name": "NetApp",
-      "provider": "netapp",
-      "entity": "service"
-    },
-    "neteasemail": {
-      "id": "neteasemail",
-      "display_name": "NetEase Mail",
-      "provider": "netease",
-      "entity": "service"
-    },
     "neteasemusic": {
       "id": "neteasemusic",
       "display_name": "NetEase Cloud Music",
-      "provider": "netease",
-      "entity": "service"
-    },
-    "youdao": {
-      "id": "youdao",
-      "display_name": "Youdao",
       "provider": "netease",
       "entity": "service"
     },
@@ -1592,28 +758,10 @@
       "provider": "nintendo",
       "entity": "service"
     },
-    "nokia": {
-      "id": "nokia",
-      "display_name": "Nokia",
-      "provider": "nokia",
-      "entity": "service"
-    },
     "notion": {
       "id": "notion",
       "display_name": "Notion",
       "provider": "notion",
-      "entity": "service"
-    },
-    "nvidia": {
-      "id": "nvidia",
-      "display_name": "NVIDIA",
-      "provider": "nvidia",
-      "entity": "service"
-    },
-    "okta": {
-      "id": "okta",
-      "display_name": "Okta",
-      "provider": "okta",
       "entity": "service"
     },
     "okx": {
@@ -1626,24 +774,6 @@
       "id": "speedtest",
       "display_name": "Speedtest",
       "provider": "ookla",
-      "entity": "service"
-    },
-    "chatgpt": {
-      "id": "chatgpt",
-      "display_name": "ChatGPT",
-      "provider": "openai",
-      "entity": "service"
-    },
-    "openai-api": {
-      "id": "openai-api",
-      "display_name": "OpenAI API",
-      "provider": "openai",
-      "entity": "service"
-    },
-    "openai-platform": {
-      "id": "openai-platform",
-      "display_name": "OpenAI Platform",
-      "provider": "openai",
       "entity": "service"
     },
     "openai": {
@@ -1664,40 +794,10 @@
       "provider": "oracle",
       "entity": "service"
     },
-    "palantir": {
-      "id": "palantir",
-      "display_name": "Palantir",
-      "provider": "palantir",
-      "entity": "service"
-    },
-    "paloalto": {
-      "id": "paloalto",
-      "display_name": "Palo Alto Networks",
-      "provider": "paloalto",
-      "entity": "service"
-    },
-    "panasonic": {
-      "id": "panasonic",
-      "display_name": "Panasonic",
-      "provider": "panasonic",
-      "entity": "service"
-    },
     "paypal": {
       "id": "paypal",
       "display_name": "PayPal",
       "provider": "paypal",
-      "entity": "service"
-    },
-    "venmo": {
-      "id": "venmo",
-      "display_name": "Venmo",
-      "provider": "paypal",
-      "entity": "service"
-    },
-    "perfectworld": {
-      "id": "perfectworld",
-      "display_name": "完美世界",
-      "provider": "perfectworld",
       "entity": "service"
     },
     "perplexity": {
@@ -1742,30 +842,6 @@
       "provider": "psbc",
       "entity": "service"
     },
-    "qihoo360": {
-      "id": "qihoo360",
-      "display_name": "360",
-      "provider": "qihoo360",
-      "entity": "service"
-    },
-    "qualcomm": {
-      "id": "qualcomm",
-      "display_name": "Qualcomm",
-      "provider": "qualcomm",
-      "entity": "service"
-    },
-    "qunar": {
-      "id": "qunar",
-      "display_name": "去哪儿",
-      "provider": "qunar",
-      "entity": "service"
-    },
-    "rakuten": {
-      "id": "rakuten",
-      "display_name": "Rakuten",
-      "provider": "rakuten",
-      "entity": "service"
-    },
     "reddit": {
       "id": "reddit",
       "display_name": "Reddit",
@@ -1784,12 +860,6 @@
       "provider": "roblox",
       "entity": "service"
     },
-    "roborock": {
-      "id": "roborock",
-      "display_name": "石头科技",
-      "provider": "roborock",
-      "entity": "service"
-    },
     "rockstar": {
       "id": "rockstar",
       "display_name": "Rockstar Games",
@@ -1802,76 +872,10 @@
       "provider": "salesforce",
       "entity": "service"
     },
-    "salesforce": {
-      "id": "salesforce",
-      "display_name": "Salesforce",
-      "provider": "salesforce",
-      "entity": "service"
-    },
     "slack": {
       "id": "slack",
       "display_name": "Slack",
       "provider": "salesforce",
-      "entity": "service"
-    },
-    "samsung": {
-      "id": "samsung",
-      "display_name": "Samsung",
-      "provider": "samsung",
-      "entity": "service"
-    },
-    "sangfor": {
-      "id": "sangfor",
-      "display_name": "深信服",
-      "provider": "sangfor",
-      "entity": "service"
-    },
-    "sap": {
-      "id": "sap",
-      "display_name": "SAP",
-      "provider": "sap",
-      "entity": "service"
-    },
-    "schneider": {
-      "id": "schneider",
-      "display_name": "Schneider Electric",
-      "provider": "schneider",
-      "entity": "service"
-    },
-    "sensetime": {
-      "id": "sensetime",
-      "display_name": "商汤科技",
-      "provider": "sensetime",
-      "entity": "service"
-    },
-    "servicenow": {
-      "id": "servicenow",
-      "display_name": "ServiceNow",
-      "provider": "servicenow",
-      "entity": "service"
-    },
-    "sfexpress": {
-      "id": "sfexpress",
-      "display_name": "顺丰",
-      "provider": "sfexpress",
-      "entity": "service"
-    },
-    "shiji": {
-      "id": "shiji",
-      "display_name": "世纪华通",
-      "provider": "shiji",
-      "entity": "service"
-    },
-    "shimo": {
-      "id": "shimo",
-      "display_name": "石墨文档",
-      "provider": "shimo",
-      "entity": "service"
-    },
-    "shopee": {
-      "id": "shopee",
-      "display_name": "Shopee",
-      "provider": "shopee",
       "entity": "service"
     },
     "shopify": {
@@ -1880,22 +884,10 @@
       "provider": "shopify",
       "entity": "service"
     },
-    "siemens": {
-      "id": "siemens",
-      "display_name": "Siemens",
-      "provider": "siemens",
-      "entity": "service"
-    },
     "signal": {
       "id": "signal",
       "display_name": "Signal",
       "provider": "signal",
-      "entity": "service"
-    },
-    "skhynix": {
-      "id": "skhynix",
-      "display_name": "SK hynix",
-      "provider": "skhynix",
       "entity": "service"
     },
     "snapchat": {
@@ -1904,34 +896,16 @@
       "provider": "snap",
       "entity": "service"
     },
-    "snowflake": {
-      "id": "snowflake",
-      "display_name": "Snowflake",
-      "provider": "snowflake",
-      "entity": "service"
-    },
     "sohu": {
       "id": "sohu",
       "display_name": "Sohu",
       "provider": "sohu",
       "entity": "service"
     },
-    "sony": {
-      "id": "sony",
-      "display_name": "Sony",
-      "provider": "sony",
-      "entity": "service"
-    },
     "soundcloud": {
       "id": "soundcloud",
       "display_name": "SoundCloud",
       "provider": "soundcloud",
-      "entity": "service"
-    },
-    "spacex": {
-      "id": "spacex",
-      "display_name": "SpaceX",
-      "provider": "spacex",
       "entity": "service"
     },
     "ai": {
@@ -1970,22 +944,10 @@
       "provider": "spotify",
       "entity": "service"
     },
-    "starlink": {
-      "id": "starlink",
-      "display_name": "Starlink",
-      "provider": "starlink",
-      "entity": "service"
-    },
     "steam": {
       "id": "steam",
       "display_name": "Steam",
       "provider": "steam",
-      "entity": "service"
-    },
-    "stripe-dashboard": {
-      "id": "stripe-dashboard",
-      "display_name": "Stripe Dashboard",
-      "provider": "stripe",
       "entity": "service"
     },
     "stripe": {
@@ -1994,70 +956,10 @@
       "provider": "stripe",
       "entity": "service"
     },
-    "supermicro": {
-      "id": "supermicro",
-      "display_name": "Supermicro",
-      "provider": "supermicro",
-      "entity": "service"
-    },
-    "synopsys": {
-      "id": "synopsys",
-      "display_name": "Synopsys",
-      "provider": "synopsys",
-      "entity": "service"
-    },
-    "t3go": {
-      "id": "t3go",
-      "display_name": "T3出行",
-      "provider": "t3go",
-      "entity": "service"
-    },
-    "take2": {
-      "id": "take2",
-      "display_name": "Take-Two",
-      "provider": "take2",
-      "entity": "service"
-    },
     "telegram": {
       "id": "telegram",
       "display_name": "Telegram",
       "provider": "telegram",
-      "entity": "service"
-    },
-    "temu": {
-      "id": "temu",
-      "display_name": "Temu",
-      "provider": "temu",
-      "entity": "service"
-    },
-    "honorofkings_cn": {
-      "id": "honorofkings_cn",
-      "display_name": "王者荣耀（国服）",
-      "provider": "tencent",
-      "entity": "service"
-    },
-    "honorofkings_global": {
-      "id": "honorofkings_global",
-      "display_name": "Honor of Kings Global",
-      "provider": "tencent",
-      "entity": "service"
-    },
-    "qq": {
-      "id": "qq",
-      "display_name": "QQ",
-      "provider": "tencent",
-      "entity": "service"
-    },
-    "qqbrowser": {
-      "id": "qqbrowser",
-      "display_name": "QQ Browser",
-      "provider": "tencent",
-      "entity": "service"
-    },
-    "qqdoc": {
-      "id": "qqdoc",
-      "display_name": "腾讯文档",
-      "provider": "tencent",
       "entity": "service"
     },
     "qqmail": {
@@ -2072,27 +974,9 @@
       "provider": "tencent",
       "entity": "service"
     },
-    "quanmin-k-ge": {
-      "id": "quanmin-k-ge",
-      "display_name": "全民K歌",
-      "provider": "tencent",
-      "entity": "service"
-    },
     "tencentcloud": {
       "id": "tencentcloud",
       "display_name": "Tencent Cloud",
-      "provider": "tencent",
-      "entity": "service"
-    },
-    "tencentdocs": {
-      "id": "tencentdocs",
-      "display_name": "Tencent Docs",
-      "provider": "tencent",
-      "entity": "service"
-    },
-    "tencentmeeting": {
-      "id": "tencentmeeting",
-      "display_name": "Tencent Meeting",
       "provider": "tencent",
       "entity": "service"
     },
@@ -2108,34 +992,10 @@
       "provider": "tencent",
       "entity": "service"
     },
-    "wecom": {
-      "id": "wecom",
-      "display_name": "WeCom",
-      "provider": "tencent",
-      "entity": "service"
-    },
-    "wegame": {
-      "id": "wegame",
-      "display_name": "WeGame",
-      "provider": "tencent",
-      "entity": "service"
-    },
     "wetv": {
       "id": "wetv",
       "display_name": "WeTV",
       "provider": "tencent",
-      "entity": "service"
-    },
-    "tesla": {
-      "id": "tesla",
-      "display_name": "Tesla",
-      "provider": "tesla",
-      "entity": "service"
-    },
-    "ti": {
-      "id": "ti",
-      "display_name": "Texas Instruments",
-      "provider": "ti",
       "entity": "service"
     },
     "tidal": {
@@ -2148,36 +1008,6 @@
       "id": "tongcheng",
       "display_name": "Tongcheng",
       "provider": "tongcheng",
-      "entity": "service"
-    },
-    "tonghuashun": {
-      "id": "tonghuashun",
-      "display_name": "同花顺",
-      "provider": "tonghuashun",
-      "entity": "service"
-    },
-    "transsion": {
-      "id": "transsion",
-      "display_name": "传音",
-      "provider": "transsion",
-      "entity": "service"
-    },
-    "tsmc": {
-      "id": "tsmc",
-      "display_name": "TSMC",
-      "provider": "tsmc",
-      "entity": "service"
-    },
-    "tuya": {
-      "id": "tuya",
-      "display_name": "涂鸦智能",
-      "provider": "tuya",
-      "entity": "service"
-    },
-    "twilio": {
-      "id": "twilio",
-      "display_name": "Twilio",
-      "provider": "twilio",
       "entity": "service"
     },
     "twitter": {
@@ -2198,34 +1028,16 @@
       "provider": "ubisoft",
       "entity": "service"
     },
-    "umc": {
-      "id": "umc",
-      "display_name": "UMC",
-      "provider": "umc",
-      "entity": "service"
-    },
     "unionpay": {
       "id": "unionpay",
       "display_name": "UnionPay",
       "provider": "unionpay",
       "entity": "service"
     },
-    "unity": {
-      "id": "unity",
-      "display_name": "Unity",
-      "provider": "unity",
-      "entity": "service"
-    },
     "vercel": {
       "id": "vercel",
       "display_name": "Vercel",
       "provider": "vercel",
-      "entity": "service"
-    },
-    "vipshop": {
-      "id": "vipshop",
-      "display_name": "唯品会",
-      "provider": "vipshop",
       "entity": "service"
     },
     "vivo": {
@@ -2238,18 +1050,6 @@
       "id": "walmart",
       "display_name": "Walmart",
       "provider": "walmart",
-      "entity": "service"
-    },
-    "wangsu": {
-      "id": "wangsu",
-      "display_name": "网宿科技",
-      "provider": "wangsu",
-      "entity": "service"
-    },
-    "wanmei": {
-      "id": "wanmei",
-      "display_name": "完美世界",
-      "provider": "wanmei",
       "entity": "service"
     },
     "weibo": {
@@ -2270,58 +1070,10 @@
       "provider": "wise",
       "entity": "service"
     },
-    "workday": {
-      "id": "workday",
-      "display_name": "Workday",
-      "provider": "workday",
-      "entity": "service"
-    },
-    "woyun": {
-      "id": "woyun",
-      "display_name": "联通云",
-      "provider": "woyun",
-      "entity": "service"
-    },
-    "wuba": {
-      "id": "wuba",
-      "display_name": "58同城",
-      "provider": "wuba",
-      "entity": "service"
-    },
-    "xai-grok": {
-      "id": "xai-grok",
-      "display_name": "Grok",
-      "provider": "xai",
-      "entity": "service"
-    },
-    "xgimi": {
-      "id": "xgimi",
-      "display_name": "极米",
-      "provider": "xgimi",
-      "entity": "service"
-    },
     "xiaohongshu": {
       "id": "xiaohongshu",
       "display_name": "Xiaohongshu",
       "provider": "xiaohongshu",
-      "entity": "service"
-    },
-    "getapps": {
-      "id": "getapps",
-      "display_name": "GetApps",
-      "provider": "xiaomi",
-      "entity": "service"
-    },
-    "mi-cloud": {
-      "id": "mi-cloud",
-      "display_name": "Mi Cloud",
-      "provider": "xiaomi",
-      "entity": "service"
-    },
-    "mihome": {
-      "id": "mihome",
-      "display_name": "米家",
-      "provider": "xiaomi",
       "entity": "service"
     },
     "ximalaya": {
@@ -2330,46 +1082,10 @@
       "provider": "ximalaya",
       "entity": "service"
     },
-    "xunlei": {
-      "id": "xunlei",
-      "display_name": "迅雷",
-      "provider": "xunlei",
-      "entity": "service"
-    },
-    "yi": {
-      "id": "yi",
-      "display_name": "零一万物",
-      "provider": "yi",
-      "entity": "service"
-    },
-    "yonyou": {
-      "id": "yonyou",
-      "display_name": "用友",
-      "provider": "yonyou",
-      "entity": "service"
-    },
-    "zhaopin": {
-      "id": "zhaopin",
-      "display_name": "智联招聘",
-      "provider": "zhaopin",
-      "entity": "service"
-    },
     "zhihu": {
       "id": "zhihu",
       "display_name": "Zhihu",
       "provider": "zhihu",
-      "entity": "service"
-    },
-    "zhipin": {
-      "id": "zhipin",
-      "display_name": "BOSS直聘",
-      "provider": "zhipin",
-      "entity": "service"
-    },
-    "zhipu": {
-      "id": "zhipu",
-      "display_name": "智谱AI",
-      "provider": "zhipu",
       "entity": "service"
     },
     "zoom": {
@@ -2377,14 +1093,8 @@
       "display_name": "Zoom",
       "provider": "zoom",
       "entity": "service"
-    },
-    "zte": {
-      "id": "zte",
-      "display_name": "ZTE",
-      "provider": "zte",
-      "entity": "service"
     }
   },
-  "generated_at": "2026-12-03T22:05:12Z",
+  "generated_at": "2026-12-06T12:47:52Z",
   "note": "Pinned to exact Collection commit. Prefer file_sha256 / git_blob_sha1. file_sha is a transition alias for file_sha256. Do not hand-edit service map."
 }
