@@ -188,6 +188,7 @@ jobs:
                   })
 
           pinned_source = snap.get("source") if isinstance(snap.get("source"), dict) else {}
+          pinned_ref = str(pinned_source.get("ref") or "")
           pinned_sha = str(pinned_source.get("file_sha256") or pinned_source.get("file_sha") or "")
           pinned_contract = snap.get("identity_contract") if isinstance(snap.get("identity_contract"), dict) else {}
           contract_metadata_matches = (
@@ -215,10 +216,11 @@ jobs:
           )
           dispatch_collection_sha = os.environ.get("DISPATCH_COLLECTION_SHA", "").strip()
           pinned_projection_ref = str(pinned_projection.get("ref") or "")
-          dispatch_pin_refresh_required = (
-              bool(dispatch_collection_sha)
-              and dispatch_collection_sha == live_sha
-              and (pinned_ref != live_sha or pinned_projection_ref != live_sha)
+          # Any identity-change dispatch requests a ref refresh. Collection's
+          # main may already have advanced through status-only commits after the
+          # dispatch payload was created, so always pin the exact live main SHA.
+          dispatch_pin_refresh_required = bool(dispatch_collection_sha) and (
+              pinned_ref != live_sha or pinned_projection_ref != live_sha
           )
 
           drift_reasons = []
@@ -243,7 +245,6 @@ jobs:
               drift_reasons.append("collection_dispatch_commit_pin")
 
           drift = bool(drift_reasons)
-          pinned_ref = str(pinned_source.get("ref") or "")
           head_ahead = bool(pinned_ref and pinned_ref != live_sha)
           report = {
               "schema": "icon_identity_freshness_v5",
