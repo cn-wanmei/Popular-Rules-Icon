@@ -162,7 +162,7 @@ jobs:
               }
 
           field_mismatches = []
-          fields = ("id", "display_name", "provider", "identity_class", "identity_status", "canonical", "icon_registry_required", "evidence")
+          fields = ("id", "display_name", "provider", "identity_class", "identity_status", "canonical", "icon_registry_required", "evidence", "rule_projection")
           normalized_live = normalized_identity_map(canonical, fields)
           normalized_pinned = normalized_identity_map(snap_canonical, fields)
           for sid in sorted(set(normalized_live) & set(normalized_pinned)):
