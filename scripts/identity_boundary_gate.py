@@ -98,6 +98,20 @@ def validate_snapshot_contract(snapshot: dict[str, Any]) -> list[str]:
             errors.append(f"{service_id}: declared candidate must remain Icon-deferred")
         elif status not in {"established_legacy", "declared_candidate"}:
             errors.append(f"{service_id}: unsupported identity_status {status!r}")
+        rule_projection = item.get("rule_projection")
+        if not isinstance(rule_projection, dict):
+            errors.append(f"{service_id}: rule_projection must be an object")
+            rule_projection = {}
+        if rule_projection.get("current_index_state") not in {
+            "indexed_service",
+            "not_in_current_index",
+        }:
+            errors.append(f"{service_id}: invalid current rule-index projection state")
+        if rule_projection.get("independent_rule_entry") is not (
+            rule_projection.get("current_index_state") == "indexed_service"
+        ):
+            errors.append(f"{service_id}: rule projection boolean disagrees with index state")
+
         evidence = item.get("evidence")
         evidence_set = set(evidence) if isinstance(evidence, list) else set()
         if not evidence_set:
