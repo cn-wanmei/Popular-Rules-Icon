@@ -1,9 +1,9 @@
 {
   "schema": "collection_icon_identity_snapshot_v1",
-  "version": 43,
+  "version": 44,
   "source": {
     "repository": "cn-wanmei/Popular-Rules-Collection",
-    "ref": "45921821267b47dfa4987f011f208214b877c0df",
+    "ref": "d88a5ee37b099f4f2c27577fc05f9e093f3b4940",
     "path": "config/service_identity/canonical_services.json",
     "git_blob_sha1": "223199dc13404fd02049ccfc560621069d416eb5",
     "file_sha256": "525deb54839cace2ab010356c713ab82803865bb2a6e73e027f08f38dc0fe1c3",
@@ -23406,7 +23406,7 @@
   },
   "current_rule_projection": {
     "repository": "cn-wanmei/Popular-Rules-Collection",
-    "ref": "45921821267b47dfa4987f011f208214b877c0df",
+    "ref": "d88a5ee37b099f4f2c27577fc05f9e093f3b4940",
     "path": "rule/_index.yaml",
     "git_blob_sha1": "323cb857882a861194062eff294a40616473445e",
     "file_sha256": "5a511307ee79e49fdae28399665214546fc3d0201da91beb6d8353df2057613d",
@@ -23415,6 +23415,6 @@
     "legacy_services_not_in_current_index": 215,
     "meaning": "current rule-directory projection only; not a service-retirement authority"
   },
-  "generated_at": "2026-12-09T21:09:11Z",
+  "generated_at": "2026-12-09T22:48:48Z",
   "note": "Canonical identity is sourced from the pinned Collection identity contract. The services map is the explicit Icon Registry authorization projection; canonical candidates remain represented in canonical_services but do not become Icon-required until approved. The current rule index is not identity authority."
 }
