@@ -22,3 +22,10 @@
 1. 继续监控 Identity Freshness 与 Freeze Expiry Monitor 的真实 schedule runs。
 2. production/rollback pointers 仅在有效 owner decision 与全部 manifest/asset gates 通过后变更。
 3. 补齐对全部非默认分支 head、PR 关联与 ahead/behind 的逐项审计；保护设置不可读时继续标注 unknown。
+
+
+## Branch lifecycle audit — 2027-01-02
+- REST branch enumeration: 24 refs; protected refs reported by branch API: dist, main, state.
+- Non-default branch comparison: all unique non-default heads compared to main. Safe-to-delete candidates are listed in `BRANCH_CLEANUP_SAFE_TO_DELETE.json`; all other ahead/diverged/P1/P2/open-PR branches are retained.
+- Actual deletions: 0. The connected write API has no delete-branch/delete-ref operation; no update_ref/force-push workaround was used.
+- Classic branch protection API returned 403 Resource not accessible by integration; detailed required-review/check rules are unknown. Branch API protected flags are reported separately.
